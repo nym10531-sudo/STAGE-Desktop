@@ -3,3 +3,7 @@ dist/
 *.wav
 *.stage.zip
 .vs/
+*.stagedesk
+*.pcg
+*.ksf
+*.aus
