@@ -1,0 +1,1820 @@
+[
+  {
+    "id": "D01",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Plattformen",
+    "requirement": "iPhone und iPad mit gleichem vorgesehenem Musik-Funktionsumfang; jeweils angepasste Bedienung.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Adaptive iPhone-/iPad-Ansichten, profilabhängige Navigation, Vollbild und Ausrichtungswahl geschrieben. Die Anzeige auf den Zielgeräten ist noch zu prüfen."
+  },
+  {
+    "id": "D02",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Erster Test",
+    "requirement": "iPhone 14 Pro Max mit iOS 26.0; konkret benanntes Testkeyboard: Genos2.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Frühere iPhone-Testfehler bei WAV und doppelter Navigation wurden als Ausgangspunkt übernommen. Neue Analyseprüfungen, konzentrierte Seiten und native Formatfunktionen geschrieben. Hasans konkrete Problem-WAV fehlt zur Reproduktion; 0.7 noch nicht am iPhone getestet."
+  },
+  {
+    "id": "D03",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Yamaha-Bereich",
+    "requirement": "Getrennte Profile für Genos2 und Tyros5. Keine zusätzliche Zusage für Genos1 oder Tyros1-4.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Profilabhängige Navigation: Genos2/Tyros5 zeigen nur Yamaha-Arbeitsbereiche. Gemeinsame Funktionen bleiben verfügbar. Neue native Navigationstests geschrieben; Apple-Ausführung offen."
+  },
+  {
+    "id": "D04",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Tyros5-Speicher",
+    "requirement": "Zielausstattung mit 1 GB Sample-Speicher; weitere geräteeigene Speicherbereiche getrennt betrachten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Das Tyros5-Profil prüft die PCM-Daten gegen die angegebene 1-GB-Erweiterung. Audio-Styles haben getrennt ca. 124 MB. Vorhandene Belegung am Keyboard prüfen."
+  },
+  {
+    "id": "D05",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Kronos-Bereich",
+    "requirement": "Gesamte Kronos-Familie als Ziel, einschließlich ursprünglichem Modell, X, 2, LS, neuer Generation und Sonderausführungen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Alle genannten Kronos-Generationen bleiben Zielmodelle. Die Modellwahl allein ist keine geprüfte OS-/Dateikompatibilität."
+  },
+  {
+    "id": "D06",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Live-Dateien",
+    "requirement": "Vier auswählbare Dateiplätze; genau eine Datei im Haupt-Wiedergabeweg.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "D07",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Einstellungen",
+    "requirement": "Unter der ausgewählten Datei; Werte pro Datei/Projekt sichern.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "D08",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Pitch",
+    "requirement": "Manuell in der App, auch während der Wiedergabe; Keyboard-Einstellungen dabei unverändert.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "D09",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Automatik",
+    "requirement": "Ausgangstempo und Beat-Raster analysieren; Wiedergabe zum Keyboard synchronisieren.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Unbekannt bleibt unbekannt (kein 120-BPM-Ersatz). 30–300 BPM Vorschlagsanalyse, manuelle Korrektur und Taktart. Referenztests im C++-Kern bestanden; musikalische Downbeat-Erkennung und variable Tempo-Maps offen."
+  },
+  {
+    "id": "D10",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Verbindung",
+    "requirement": "Ein verbundenes Keyboard im Live-Betrieb; USB-Direktweg oder getrennte Audio-/MIDI-Verkabelung.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "D11",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Anschluss-Hinweise",
+    "requirement": "Passend zu Apple-Gerät, Keyboard-Profil und tatsächlich verfügbaren Audio-/MIDI-Anschlüssen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "D12",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Eigenständiger Keyboard-Betrieb",
+    "requirement": "Native Inhalte exportieren, damit das Keyboard sie nach dem Laden ohne laufende App spielen kann.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Audio-Styles (AUS), Rhythmus-Styles (STY) und Voice-Packs (PPF) sowie Korg-Programme, Songs und RAM-/UserBank-Samples können für einen Gerätetest ausgegeben werden. Für die Pack-Installation wird YEM benötigt."
+  },
+  {
+    "id": "D13",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Verteilung",
+    "requirement": "Zuerst installierbare Testversion für Hasan, danach mögliche App-Store-Veröffentlichung.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Private Testfassung 0.7.0 für iPhone und iPad. Die Versions- und Buildnummer steht unten im Hauptmenü."
+  },
+  {
+    "id": "D14",
+    "section": "1. Ergebnis und feststehende Vorgaben",
+    "title": "Arbeitsstand",
+    "requirement": "Weiterhin Planung und technische Prüfung. Keine Freigabe zum Beginn der App-Programmierung.",
+    "origin": "F",
+    "state": "Aktualisiert durch Freigabe",
+    "detail": "Historische Planungsvorgabe: Hasan hat die Umsetzung nach Freigabe der Querformat-Mischpult-Ansicht ausdrücklich beauftragt. Die Entwicklung ist jetzt autorisiert."
+  },
+  {
+    "id": "L01",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Vier Dateiplätze",
+    "requirement": "Name, Dateistatus und eindeutige Markierung des aktiven Platzes.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L02",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Eine Hauptdatei",
+    "requirement": "Im Hauptausgang läuft jeweils eine Datei. Kein stillschweigend zusätzlich geplanter Vier-Spur-Live-Modus.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L03",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Aktive Datei bearbeiten",
+    "requirement": "Wellenform, Abspielposition, Start/Stopp und darunter die dateibezogenen Regler.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Dateiwahl im Hochformat einmal, gemeinsamer Kanalzug ohne zweiten Dateinamen. Querformat vier Kanalzüge. Native Layoutprüfung offen."
+  },
+  {
+    "id": "L04",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Dateiwechsel",
+    "requirement": "Sofort oder am gewählten Schlag/Takt; Verhalten bei laufendem Keyboard klar anzeigen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Dateien lassen sich sofort, zur nächsten Eins oder zum Loop-Ende wechseln. Der vorgemerkte Einsatz folgt dem Keyboard-Tempo bis kurz vor der Übergabe an den Player. Lücken und doppelte Schläge müssen am Gerät geprüft werden."
+  },
+  {
+    "id": "L05",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Loop / einmalig",
+    "requirement": "Pro Datei wählbar; Anfang und Ende sowie vollständigen Ausschnitt speichern.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L06",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Lautstärke",
+    "requirement": "Eigener Pegel pro Platz; beim Umschalten passende Werte übernehmen.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L07",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Pitch-Bedienung",
+    "requirement": "Halbtonschritte, Feinabstimmung und Rücksetzen auf die Originaltonhöhe.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Halbtöne und Cent gemeinsam innerhalb ±2400 Cent. Gesamttonhöhe wird angezeigt. Neue Regler-/Engine-Prüfung am iPhone offen."
+  },
+  {
+    "id": "L08",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Pitch im laufenden Ton",
+    "requirement": "Änderungen während der Wiedergabe weich anwenden; Tempo dabei weiter synchron halten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L09",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Speicherbare Live-Sets",
+    "requirement": "Vier Dateiverknüpfungen und deren Parameter zusammen speichern.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L10",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Szenen-Begriff",
+    "requirement": "Szenen im Ein-Datei-Live-Modus als gespeicherte Auswahl/Einstellung behandeln; parallele Hauptclips nicht voraussetzen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode: gespeicherte Szenen für vier Plätze mit einer aktiven Datei. Abruf stoppt die Wiedergabe. Apple-Test offen."
+  },
+  {
+    "id": "L11",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Vorhören",
+    "requirement": "Vorhören beim Vorbereiten. Getrenntes Kopfhörer-Cue während laufender Ausgabe ist eine Hardware-abhängige Erweiterung.",
+    "origin": "V",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Vorhören ohne MIDI und ohne bekanntes Quelltempo implementiert, einmalig im Originaltempo mit App-Pitch. Separater Kopfhörer-Cue weiterhin offen. Apple-Test offen. Build 43: Vorhör-Modus (nur Kopfhörer / geschützt / frei) an einer Stelle unter Dateiplätze."
+  },
+  {
+    "id": "L12",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Keyboard-Status",
+    "requirement": "Gewähltes Profil, MIDI-Verbindung, Takt-Empfang und Audioausgang anzeigen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L13",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "iPhone / iPad",
+    "requirement": "Vier gut erreichbare Plätze; auf dem iPad mehr Bearbeitungsfläche, auf dem iPhone kompakte Bereiche.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L14",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Querformat / Vollbild",
+    "requirement": "Ausblendbare Leisten und große Spielflächen nach dem Referenzumfang.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Vollbildschalter in der Live-Transportleiste mit erreichbarem Rückweg; Hoch-/Querformat/Automatik in Einstellungen und unterstützte UIKit-Geometrieanfrage. Das Betriebssystem kann eine Ausrichtung im aktuellen iPad-Fenster ablehnen. Noch kein Gerätetest."
+  },
+  {
+    "id": "L15",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Bühnenmodus",
+    "requirement": "Bedienungssperre gegen versehentliche Bearbeitung und großer erreichbarer Stopp.",
+    "origin": "V",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "L16",
+    "section": "2. Live-Ansicht und Wiedergabe",
+    "title": "Neustart-Verhalten",
+    "requirement": "Nach Keyboard-Stopp keinen unerwarteten automatischen Clip-Neustart auslösen; Startlogik im Test festlegen.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Stopp löscht den vorgemerkten Start und den Wechsel. Nach einem neuen MIDI-Start ermittelt STAGE das Tempo neu. Ein früher Tastendruck nach dem Startsignal bleibt höchstens zwei Sekunden vorgemerkt. Gerätetest offen."
+  },
+  {
+    "id": "A01",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Datei analysieren",
+    "requirement": "Beim Import BPM, Schlagpositionen und einen musikalischen Taktanfang bestimmen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Analyseversion 4: 10/11 externe WAV-Tempofälle innerhalb ±0,05 BPM, 76 portable Kernprüfungen bestanden. Ein Bass-Loop bleibt unbekannt; falsche Phrase-als-Beat-Vorschläge werden unterdrückt. Vorherige automatische Werte benötigen erneute Prüfung. Kein Apple-Dekoder-/Geräte-/Driftnachweis; variable Tempo-Maps und Downbeat-Klassifikation offen."
+  },
+  {
+    "id": "A02",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Ergebnis anzeigen",
+    "requirement": "Erkanntes Tempo, Raster und Analysezustand sichtbar machen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Tempo-Vorschlag, Mehrdeutigkeit oder unbekannt; Taktzahl rechnerisch aus Ausschnitt und gewählter Taktart. Keine erfundene 4-Takte-Erkennung, keine Confidence als Genauigkeitsprozent."
+  },
+  {
+    "id": "A03",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Halbes / doppeltes Tempo",
+    "requirement": "Fehlinterpretationen mit wenigen Schritten korrigieren können.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "A04",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Taktart",
+    "requirement": "Erkennen beziehungsweise vorschlagen; bei Bedarf manuell festlegen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Zähler 1–16, Nenner 1/2/4/8/16/32 in Projekt, Szenen, MIDI-Datei und Clock-Taktgrenze. C++-6/8-/3/4-Rechnungen geprüft; native Bedienung noch nicht. Build 43: Takt-Punkte unter Synchronisation zeigen den laufenden Schlag, die Eins leuchtet gelb."
+  },
+  {
+    "id": "A05",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Schwankendes Tempo",
+    "requirement": "Lokale Zeitmarken/Anpassung für nicht gleichmäßig eingespielte Dateien als Entwicklungsziel vorsehen; Qualität prüfen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Bis zu 513 manuelle Beat-Anker, exakte AUS-BPnt-Übernahme und segmentweises Warp-Rendering mit Übergängen. Vor Live-Tempoanpassung als Raster-WAV übernehmen. Keine zugesagte automatische Tempo-Drift-Erkennung oder Klangfreigabe."
+  },
+  {
+    "id": "A06",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Keyboard als Taktgeber",
+    "requirement": "Im verbundenen Live-Betrieb MIDI-Clock des ausgewählten Keyboards verwenden.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "A07",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Tempoänderungen folgen",
+    "requirement": "BPM-Änderungen laufend verfolgen, ohne unnötiges hörbares Schwanken zu erzeugen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "STAGE misst mehrere MIDI-Impulse und reagiert auf deutliche Tempowechsel. Die laufende Nachregelung beträgt höchstens ±1 %. Zwei simulierte Stundenläufe bestanden. Der Hörtest am Keyboard steht aus."
+  },
+  {
+    "id": "A08",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Taktgenauer Start",
+    "requirement": "MIDI-Transport und bekannte Taktvorgabe zur Startausrichtung nutzen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Die App berechnet den Einsatz aus der MIDI-Position, der gewählten Taktart, der Ausgangslatenz und dem manuellen Versatz. Beim Vormerken läuft der bisherige Clip weiter. Der tatsächliche Übergang am Instrument ist noch zu prüfen."
+  },
+  {
+    "id": "A09",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Später Einstieg",
+    "requirement": "Beim Verbinden zu einem schon laufenden Style eine verlässliche Positionsreferenz oder manuelle Neuausrichtung vorsehen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "A10",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Clock ist nicht Taktart",
+    "requirement": "MIDI-Clock allein liefert weder die Taktart noch eine universelle Information zum aktuellen Taktanfang.",
+    "origin": "P",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "A11",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Manueller Ersatzbetrieb",
+    "requirement": "Ohne Keyboard manuelle BPM und Tap-Tempo anbieten.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "A12",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Tempo / Tonhöhe getrennt",
+    "requirement": "Tempoanpassung soll die Tonhöhe erhalten; Pitch soll das synchronisierte Tempo erhalten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Unabhängige App-Tempo/Pitch-Regler; Offline-WAV-Rendering zusätzlich im Quellcode. Klang, Latenz und Exportrendering unter Apple noch nicht geprüft."
+  },
+  {
+    "id": "A13",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Akkordfolgen",
+    "requirement": "Als optionaler Referenzmodus berücksichtigen; Grundton-/Akkordtyp-Verhalten passend zum Material definieren.",
+    "origin": "R/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19 optional unter Verbindung › Akkorde & Transpose: Akkorderkennung der linken Hand (Akkordzone/Kanal) und Yamaha-Akkordmeldungen. Mit eingetragener Tonart verschiebt sich die Datei auf den nächstliegenden Grundton (−5…+6 Halbtöne, begrenzbar). Dur/Moll bleibt wie aufgenommen. Standardmäßig aus; Geräteprüfung am Genos2 steht aus."
+  },
+  {
+    "id": "A14",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Keyboard unverändert",
+    "requirement": "App-Pitch schreibt keine Master-Transpose- oder Scale-Einstellung ins Keyboard.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "A15",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Transpose auslesen",
+    "requirement": "Automatisches Lesen der Keyboard-Transpose-Einstellung bleibt optionaler Profil-Prüfpunkt; manuelles App-Pitch ist fest.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19 optional: XG-Master-Transpose (F0 43 1n 4C 00 00 06) und GM2 Master Coarse Tuning werden empfangen und auf die Datei angewendet. Ob das Keyboard diese Meldung sendet, hängt von seinen MIDI-Einstellungen ab; Geräteprüfung steht aus."
+  },
+  {
+    "id": "A16",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Klangqualität",
+    "requirement": "Musik, Percussion, Melodie und Gesang sowie kleine/große Änderungen an echten Beispielen vergleichen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19 Einstellung „Hohe Klangqualität“ (feinere Zeitdehnung, Standard an) für Live-Wiedergabe und Sample-Stimmen; WAV-Rendering nutzt immer die höchste Qualität. Der Hörvergleich mit echten Beispielen steht aus."
+  },
+  {
+    "id": "A17",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Ausgleich der Verzögerung",
+    "requirement": "Messbare Audio-/MIDI-Latenz und Drift je Verbindungsweg berücksichtigen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Gemeldete iOS-Ausgangslatenz, manueller Versatz −250…+250 ms und sichtbare Phasen-/Nachregelwerte. Portable Timing-/PCM-Prüfungen bestanden; keine Messung des analogen Wegs, kein physischer Langzeittest."
+  },
+  {
+    "id": "A18",
+    "section": "3. Automatik, Takt und Live-Pitch",
+    "title": "Automatik korrigieren",
+    "requirement": "Ersten Schlag, Raster und BPM ohne erneuten vollständigen Import korrigieren können.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Tempo halb/doppelt/manuell, explizite Bestätigung, erster Schlag und Taktlängen-Vorgabe. Analyse verändert Originalausschnitt nicht ungefragt."
+  },
+  {
+    "id": "B01",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Audio-Import",
+    "requirement": "WAV/MP3 als Kern; AIFF, FLAC, M4A und CAF als zusätzliche Formatziele.",
+    "origin": "F/R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B02",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Instrumenten-Import",
+    "requirement": "SoundFont sowie KMP/KSF und Ordner mit zusammengehörigen Samples.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Importiert SF2, SFZ und PCM-Korg-Samples. Der Kronos-Ordnerdialog liest Quell-KSC und KMP/KSF. Für ein eigenes vollständiges UserBank-Paket kann er die zugehörigen Anschlagstufen gemeinsam wiederherstellen."
+  },
+  {
+    "id": "B03",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Zuordnung aus Dateinamen",
+    "requirement": "Grundton und Anschlagsebenen aus geeigneten Kennzeichnungen übernehmen; korrigierbar.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode: C4=60, note60, v100/vel100; Grundton und Velocity manuell korrigierbar. C++-Tests bestanden, iOS-Integration offen."
+  },
+  {
+    "id": "B04",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Dateibibliothek",
+    "requirement": "Suchen, sortieren, umbenennen, vorhören und in Ordnern organisieren.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode: Projektbibliothek mit Favoriten, Ordnern, Suche, Sortierung und Umbenennen. Keine projektübergreifende Cloud-Bibliothek."
+  },
+  {
+    "id": "B05",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "iCloud / lokale Dateien",
+    "requirement": "Aus Dateien/Ordnern wählen; für Live-Betrieb benötigte Inhalte vollständig lokal bereitstellen.",
+    "origin": "R/V",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B06",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Klaviatur",
+    "requirement": "Bildschirmklaviatur und Spiel über angeschlossenes MIDI-Keyboard.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B07",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Zuordnungszonen",
+    "requirement": "Tastenbereiche, Grundton, Anschlagstärken und Instrument-/Drum-Zuordnung.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B08",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Klangebenen",
+    "requirement": "Mehrere Sample-Ebenen; deren Lautstärke, Aktivierung und Stimmung bearbeiten.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B09",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Spielarten",
+    "requirement": "Poly/Mono/Legato, Oktave und Transposition.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B10",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Klangverlauf",
+    "requirement": "Portamento, Hüllkurve, Ausklingen und Sample-Loops.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Zonen können eigene ADSR-, Filter- und Panoramawerte tragen. Vorbereitung der Apple-Sampler-Vorschau sowie SF2/SFZ/DecentSampler nutzen sie. PPF begrenzt auf acht kompatible Elemente. Portamento/echtes Legato weiter offen. Noch kein Apple-Klangtest für 0.7."
+  },
+  {
+    "id": "B11",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Spielhilfen",
+    "requirement": "Modulations-/Reglerbereich und Prüfung der Sample-Zuordnung.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Vorbereitete Sample-Bank, MIDI-Velocity, Sustain/Expression und Pitch Bend; Klangänderung verlangt Neuvorbereitung. Sample-Vorschau ersetzt keine native Kronos-Engine. Apple-Sampler-Ladetest geschrieben, noch nicht ausgeführt."
+  },
+  {
+    "id": "B12",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Darstellung",
+    "requirement": "Farbige Zonen, Vergrößerung und angepasste Tastaturansicht.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B13",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Bibliotheksbearbeitung",
+    "requirement": "Rückgängig/Wiederholen, Speichern und Zurücksetzen.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "B14",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Audio aufnehmen",
+    "requirement": "Externe Instrumente über einen verfügbaren Audioeingang aufnehmen.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Aufnahme vom verfügbaren Eingang in einen Dateiplatz. Ab Build 19 zusätzlich Overdub: die vorhandene Datei läuft mit, Ein-/Ausgangslatenz wird ausgeglichen, beide Spuren werden ohne Übersteuerung gemischt; das Original bleibt in der Bibliothek. Geräteprüfung steht aus."
+  },
+  {
+    "id": "B15",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Automatisches Sampling",
+    "requirement": "Noten und Anschlagstärken per MIDI auslösen, aufnehmen und als Instrument zuordnen.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode: MIDI-Noten-/Velocity-Plan, Aufnahme, Vor-/Nachlauf, Stille-Beschnitt, Abbruch und Sample-Zonen. Planer getestet, Aufnahme/Hardware nicht geprüft."
+  },
+  {
+    "id": "B16",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Systemton aus Mac-Referenz",
+    "requirement": "Eine allgemeine Mac-Systemtonaufnahme ist kein bestätigtes iPhone-/iPad-Äquivalent. Aufnahmequellen gesondert festlegen.",
+    "origin": "P",
+    "state": "Außerhalb des festen iOS-Umfangs",
+    "detail": "Referenz-/Optionalpunkt. Festgelegt ist iPhone/iPad mit einem verbundenen Keyboard. Kein Mac-Systemaudio, Komplete-Kontrol-Display oder gleichzeitiger Mehr-Keyboard-Betrieb zugesagt."
+  },
+  {
+    "id": "B17",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Bluetooth-Schaltfläche",
+    "requirement": "In Referenzabbildung sichtbar; genaue Funktion nicht vollständig belegt. Kabelgebundener Betrieb bleibt der feste Live-Weg.",
+    "origin": "R/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19: Schaltfläche „Bluetooth-MIDI“ unter Verbindung öffnet die Apple-Kopplung. Gekoppelte Geräte erscheinen als normale MIDI-Ein- und Ausgänge. Kabelgebundener Betrieb bleibt der empfohlene Live-Weg. Geräteprüfung offen."
+  },
+  {
+    "id": "B18",
+    "section": "4. Bibliothek, Sample-Spieler und Aufnahme",
+    "title": "Weitere Zuordnungswerkzeuge",
+    "requirement": "In der Referenz sichtbares Füllen von Zuordnungslücken und weitere Regler nach Prüfung übernehmen.",
+    "origin": "R/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode: automatische lückenfreie Tasten-/Velocity-Zuordnung; doppelte Anker werden abgewiesen. Mapping-Kern getestet. Weitere Referenzwerkzeuge offen."
+  },
+  {
+    "id": "T01",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Arbeitskopie",
+    "requirement": "Originaldatei erhalten; Audio zur Bearbeitung intern dekodieren.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T02",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Ausschnitt",
+    "requirement": "Anfang, Ende, vollständigen Loop und Anzahl der Takte bestimmen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T03",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Automatische Slices",
+    "requirement": "Anschläge erkennen und Schnittmarken erzeugen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T04",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Empfindlichkeit",
+    "requirement": "Erkennung und Rasterbezug so einstellen, dass geeignete Schnittvorschläge entstehen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T05",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Manuelle Slices",
+    "requirement": "Marken hinzufügen, verschieben und entfernen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T06",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Wellenform-Werkzeuge",
+    "requirement": "Vergrößern, Ausschnitte wählen und bearbeitete Stellen hervorheben.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T07",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Stereo-Schnitt",
+    "requirement": "Beide Kanäle gemeinsam bearbeiten und ihre Zuordnung erhalten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T08",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Übergänge",
+    "requirement": "Geeignete Schnittpunkte und kurze Ein-/Ausblendungen vorsehen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T09",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Vorhören",
+    "requirement": "Einzelslices, ursprüngliche Folge und verändertes Probiertempo hören.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T10",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Wiederholte Schläge",
+    "requirement": "Ähnliche/gleiche Slices bündeln und Zuordnung prüfen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Gemeinsame Slices anhand zeitlicher Energie und spektraler Merkmale bündeln; Stereo wird ohne Auslöschung ausgewertet. Manuelle Notenzuordnung und Hörprobe; Export teilt repräsentative Samples bei erhaltenen Schlagpositionen. Keine garantierte Instrument-Erkennung."
+  },
+  {
+    "id": "T11",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Tasten / Schlagzeug",
+    "requirement": "Notenzuordnung frei bearbeiten; Vorlagen für Kick, Snare, Hi-Hat und eigene Belegungen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T12",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "MIDI-Timing",
+    "requirement": "Originale Einsatzzeitpunkte und sinnvolle Notenlängen als Abspielmuster ausgeben.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T13",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Rhythmus bearbeiten",
+    "requirement": "Noten, Anschlagstärken und Einsatzzeitpunkte verändern.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T14",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Rasterung",
+    "requirement": "Unter anderem Achtel-, Sechzehntel- und Zweiunddreißigstelraster sowie freie Bearbeitung.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T15",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Klick / Ausrichten",
+    "requirement": "Zuschaltbarer Klick, Rasterausrichtung und Tempo-Vergleich.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Zuschaltbarer Audio-SourceNode-Klick aus lockfreiem C++-Generator, Akzent und Taktart, manuelles Tempo/MIDI-Clock und gemeldete Audiolatenz. PCM-Timing-Gegenprüfungen bestanden; iOS-Ausgabe noch ungeprüft."
+  },
+  {
+    "id": "T16",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Aufnahme im Tempo",
+    "requirement": "Eigene rhythmische Einspielung und Aufnahme passend zum Projekt-/Style-Tempo.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Rhythmische MIDI-/Pad-Notenaufnahme mit Einzählen, Raster, Überlagern/Ersetzen und Klick. Kein taktgebundenes Audio-Overdub. Die Latenz am Instrument ist noch zu prüfen."
+  },
+  {
+    "id": "T17",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Abschnitte übertragen",
+    "requirement": "Inhalte duplizieren, leeren und auf andere Begleitteile übertragen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "T18",
+    "section": "5. Time Slice und musikalische Bearbeitung",
+    "title": "Paket vollständig ausgeben",
+    "requirement": "Samples, Notenzuordnungen und Wiedergabedaten zusammenhalten und vor Export prüfen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "Y01",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Begleitteile",
+    "requirement": "Intro 1-3, Main A-D, Fill A-D, Break und Ending 1-3 verwalten.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "15 Begleitteile mit getrennten Zuordnungen. Fill A–D und Break verwenden einen Takt. Intro, Main und Ending haben bis zu 32 Takte. Build 43: Abschnitte (Intro, Main A–D, Fill, Break, Ending) lassen sich vom iPad am Genos2 umschalten; Kanal-LEDs zeigen live, welche Style-Spuren spielen."
+  },
+  {
+    "id": "Y02",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Style-Projekte",
+    "requirement": "Neu anlegen, duplizieren, umbenennen; Vorschau einschließlich Übergängen.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus. Build 49: Seite „Styles prüfen“ liest vorhandene .sty/.prs/.bcs/.sst nur lesend: Format, Tempo, Takt, Abschnitte mit Länge und Kanälen, Startklänge, fehlende Akkord-Tabellen, hängende Noten, doppelte Styles. Audio in der Datei oder in der gleichnamigen .aus lässt sich anhören und in die Mediathek übernehmen."
+  },
+  {
+    "id": "Y03",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Varianten vorbereiten",
+    "requirement": "Clips zuweisen, Abschnittslängen und Taktart passend festlegen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Die App prüft Abschnittslänge, Taktart und bestätigtes Tempo für den Export. Eine unpassende alte Zuordnung lässt sich im Style-Editor korrigieren."
+  },
+  {
+    "id": "Y04",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Style mit Slice-Kit",
+    "requirement": "MIDI-Abspielmuster und passende eigene Samples/Drumkits als zusammengehörige Ausgabe erzeugen.",
+    "origin": "F",
+    "state": "Experimenteller Quellcode",
+    "detail": "Time Slice erzeugt einen SFF-GE-Rhythmus-Style mit eigener Normal Voice im selben PPF. Die STY liegt auch einzeln bei. Rhythm 1 behält die Slice-Tasten bei Akkordwechseln bei. Rhythm 2 verwendet auf Wunsch ein vorhandenes Drum-Kit und Notenmuster. YEM- und Gerätetest offen."
+  },
+  {
+    "id": "Y05",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Nativer Audio-Style",
+    "requirement": "Separates Exportziel; .aus-Datenaufbau und Ladeweg je Modell am Gerät nachweisen.",
+    "origin": "P",
+    "state": "Experimenteller Quellcode",
+    "detail": "Schreibt eine AUS und bettet dieselben Daten in eine PPF ein. Enthält Abschnittsmarker, Takt, PCM, Beat- und Transiententabellen. Die Struktur wurde an einer echten AUS verglichen. Yamaha-Import, Wiedergabe und Tempowechsel müssen noch geprüft werden."
+  },
+  {
+    "id": "Y06",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Eigene Voices / Drumkits",
+    "requirement": "Zuordnung, Bankreferenzen und benötigte Sample-Daten vollständig vorbereiten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Sample-Voice aus den Zonen oder bis zu vier Normal Voices aus den belegten Plätzen. Pro Modell eigene LSB und Programmnummer, gemeinsame Wellenformen werden nur einmal gespeichert. Für neue Drum-Voices bleibt der Drum-Editor in YEM erforderlich. Ab Build 19 legt „Drumkit erstellen“ eine Datei pro Taste ab Taste 36 an; daraus entstehen PPF, KSC/PCG, SF2 und SFZ."
+  },
+  {
+    "id": "Y07",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Registrierungsfavoriten",
+    "requirement": "Ordner, Sortierung, Listen/Kacheln, manuelle Einträge und Übernahme/Abruf nach Geräteprotokoll.",
+    "origin": "R/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Favoriten mit Ordnern, Suche, Sortierung (eigene Reihenfolge, Name, Bank), Listen- und Kachelansicht, Stern-Markierung, eigenem Kanal und teilbarer Liste. Senden per Bank Select/Program Change. Keine neu erzeugten nativen Yamaha-Registrierungsdateien (.rgt), da das Format nicht offengelegt ist."
+  },
+  {
+    "id": "Y08",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Genos2-Profil",
+    "requirement": "Standardausstattung als Ausgangspunkt; tatsächlich freier Speicher, Firmware, Klang- und Drumzuordnungen berücksichtigen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Eigene Voice-Adresse für Genos2 und ca. 3 GB Expansion-Speicher als Profil. Vor dem Installieren tatsächliche Belegung in YEM kontrollieren."
+  },
+  {
+    "id": "Y09",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Tyros5-Profil",
+    "requirement": "1-GB-Sample-Speicher als Zielausstattung; Audio-Style-Speicher und Sample-Speicher getrennt berücksichtigen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Eigene Voice-Adresse für Tyros5. 1 GB Sample-Erweiterung und ca. 124 MB für Audio-Styles werden getrennt geprüft."
+  },
+  {
+    "id": "Y10",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Installationsweg",
+    "requirement": "Erforderliche Konvertierungs-/Installationsschritte sichtbar machen; native Paket-Erzeugung nicht vor erfolgreichem Test freigeben.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "PPF in Yamaha Expansion Manager importieren. Mit der Instrument-Info des jeweiligen Keyboards die Installationsdatei erzeugen. YEM 2.11 unterstützt beide Modelle, ab 2.12 entfällt Tyros5."
+  },
+  {
+    "id": "Y11",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Akkordauswertung",
+    "requirement": "Yamaha-Nachrichten für erkannten Grundton/Akkordtyp und geeignete MIDI-Noten auswerten.",
+    "origin": "F",
+    "state": "Festgelegt",
+    "detail": "Für die vereinbarte Live-Audio-Funktion folgt die Datei dem Tempo und ihrem eigenen App-Pitch. Akkordwechsel sollen ihre Tonhöhe nicht automatisch ändern; Keyboard-Transpose wird dafür nicht verändert. Ab Build 19 gibt es dafür einen ausdrücklich einzuschaltenden Akkordfolge-Modus (Standard: aus)."
+  },
+  {
+    "id": "Y12",
+    "section": "6. Yamaha: Genos2 und Tyros5",
+    "title": "Firmware-Anpassung",
+    "requirement": "Gerätefunktion und Datenformat getrennt nach geprüftem Softwarestand führen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19 vergleicht STAGE die eingetragene Firmware mit der Testbasis (Genos2 2.00, Kronos 3.2.3) und zeigt unter Verbindung und Export: passt, neuer, älter oder unbekannt. Kronos unter OS 2.0 sperrt UserBank-Streaming."
+  },
+  {
+    "id": "K01",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Eigener Arbeitsbereich",
+    "requirement": "Samples, Programme, Combis, Patterns/RPPR und Sets unabhängig vom Yamaha-Style-Bereich.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Eigenes Kronos-Menü ohne Yamaha-Style-/Registrierungsseiten. Sounds/Zonen/Layer zusammengeführt; Menütest im iPhone-Simulator bestanden. Visuelle iPad-Prüfung offen."
+  },
+  {
+    "id": "K02",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Sound-Designer",
+    "requirement": "Eigene spielbare Klänge erstellen; Dateiexport für den Kronos.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Sample-Instrumententwurf sowie native HD-1-/EXi-Program- und Combi-Parameter in einer vorhandenen PCG. Neuer Parametereditor 0.4 noch nicht auf Apple ausgeführt."
+  },
+  {
+    "id": "K03",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Sample-Instrumente",
+    "requirement": "Audio importieren, schneiden, Grundtöne sowie Tasten-/Anschlagbereiche zuordnen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Sample-Instrumente mit optionalen zoneneigenen ADSR/Filter/Pan, Loop-Punkten und vorbereiteter Sample-Vorschau. SF2-Presets, SFZ und PCM-KMP/KSF importierbar; Dateiverweise und nicht unterstützte Klangparameter werden geprüft. Keine EXi-Engine-Emulation."
+  },
+  {
+    "id": "K04",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Klangparameter",
+    "requirement": "Stimmung, Pegel, Filter, Hüllkurven, Modulation und passende Effekte bearbeiten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Dokumentierte native Felder: 1717 HD-1, 1203 EXi-Common plus acht EXi-Tabellen, 6524 Combi. Engine-/Effekt-Typen und Sample-UUIDs im allgemeinen Editor geschützt. Bitgenaue portable Prüfungen bestanden; keine lokale Kronos-Engine-Emulation."
+  },
+  {
+    "id": "K05",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Synthese-Programme",
+    "requirement": "Engine-spezifische Parameter und gültige Ausgangsprogramme verwenden; Datenumfang pro Engine nachweisen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Vorhandene HD-1-/EXi-Programs in PCG verändern und als Arbeitskopie exportieren. Kein frei initialisierter neuer EXi-Algorithmus; eine passende eigene PCG-Vorlage bleibt erforderlich."
+  },
+  {
+    "id": "K06",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Combis",
+    "requirement": "Programme schichten und auf Tasten-/Anschlagbereiche verteilen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Native CBK1-Combis Objektversion 3, 7810 Bytes: dokumentierte Timbre-/Key-/Velocity-/Program- und weitere Felder editieren. Vier Factory-Combi-Banken portabel gegengeprüft. Keine automatische Combi-Zusammenstellung aus beliebigen Bankabhängigkeiten."
+  },
+  {
+    "id": "K07",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Native Vorschau",
+    "requirement": "Exakten Klang der Kronos-eigenen Synthese am Kronos beurteilen; keine identische Emulation aller Engines auf iOS zugesagt.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Eigene Sample-Zonen werden als vorbereitete SF2-Bank in Apples Sampler vorgehört; Sustain, Controller und Pitch Bend sind angebunden. Ein nativer Offline-Audiotest ist geschrieben. Der exakte EXi-/HD-1-Klang wird am Kronos geprüft, keine Engine-Emulation auf iOS zugesagt."
+  },
+  {
+    "id": "K08",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Sample-Vorschau",
+    "requirement": "Sample-basierte Entwürfe auf dem Apple-Gerät vorhören.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "K09",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Time-Slice-Programme",
+    "requirement": "Slices, Multisample und zugehörige Abspielmuster vorbereiten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Slice-Kit mit Stereo-/Mono-Multisamples als RAM- oder UserBank-Paket, passendem HD-1-Program und MIDI. Mit SNG-Vorlage auch Song bzw. RPPR. Tempo folgt den Notenabständen."
+  },
+  {
+    "id": "K10",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Sequencer / RPPR",
+    "requirement": "Muster und deren Auslösung zuordnen; vollständige Einstellungen vom reinen MIDI-Export unterscheiden.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Native MIDI-SNG aus eigener Vorlage, bis zu 16 Spuren, neue User-Patterns mit RPPR sowie native Audio-Tracks/Regionen und zugehöriger WAV-Ordner. RPPR-Längen und reservierte Stopptasten geprüft. Audio-SNG wird auf Exporttempo gerendert; spätere Kronos-Tempoänderungen dehnen Audio nicht automatisch. Geräteprüfung offen. Build 43: Seite in zwei Schritten: 1 Notenmuster, 2 Song & RPPR."
+  },
+  {
+    "id": "K11",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Sample-Paket",
+    "requirement": "KSF/WAV, KMP und KSC mit eindeutigen Referenzen; Datenumfang und Ladebedarf prüfen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quell-KSC, gleichnamiger Ordner mit KMP und Unterordnern für KSF. Bei UserBank werden Nummern, Dateiverweise und Bankkennung vor dem Schreiben geprüft. Die Anleitung nennt Modell, PCM-Größe und Anzahl der Samples."
+  },
+  {
+    "id": "K12",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "PCG / SNG",
+    "requirement": "Native Parameter-/Song-Ausgabe als Ziel; Schreiber und Versionen durch Lade-/Wiedergabetests nachweisen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Verbindet HD-1-Programs einer unterstützten PBK1-v5-Vorlage mit RAM-Indizes oder der UUID der UserBank. SNG, RPPR und Audio-Songs verwenden weiter eigene Vorlagen. Übernahme am Keyboard prüfen."
+  },
+  {
+    "id": "K13",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "User Sample Banks",
+    "requirement": "Ladesammlungen und Autoload/Streaming entsprechend dem geprüften Kronos-Stand berücksichtigen.",
+    "origin": "F",
+    "state": "Experimenteller Quellcode",
+    "detail": "Zwei KSC-Dateien mit gemeinsamer UUID. Die _UserBank.KSC verweist auf Virtual Memory. Nach dem Kopieren auf die interne SSD unter GLOBAL bei Bedarf KSC Auto-Load einrichten. Streaming läuft im Kronos ab OS 2.0. Hardwaretest steht aus. Build 43: Prüfung warnt, wenn Sample-Banken mit verschiedener UUID dieselben Multisamples doppelt laden."
+  },
+  {
+    "id": "K14",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Sets zusammenführen",
+    "requirement": "Programs/Combis, Samples, Drumkits, Wave-Sequenzen und Set-List-Verweise erhalten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19 im PCG-Editor: „Sets zusammenführen“ übernimmt Programs, Combis, Drumkits und Wave-Sequences bereichsweise aus einer zweiten PCG (gleiche Bankart, Objektversion und Größe). Prüfsummen werden neu berechnet. Verweise auf Samples und Programs bleiben unverändert; Set-Listen werden nicht verändert. Ladetest am Kronos steht aus. Build 43: Vorschau vor dem Zusammenführen (neu / vorhanden / abweichend), gleicher Grundsound wird erkannt, Wahl je Eintrag: behalten, überschreiben oder als zweite Version. 50 Schritte rückgängig, Frage beim Schließen ohne Sichern."
+  },
+  {
+    "id": "K15",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Bankverwaltung",
+    "requirement": "Kategorien, Namen, Zielplätze und Referenzumsetzung; bestehende Inhalte beim Export nicht unbemerkt ersetzen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Unterstützte PCG-Banken auswählen, Namen ändern, ganze Einträge innerhalb derselben Bank kopieren, Arbeitskopie und Rückgängig. Keine automatische bankübergreifende Referenz-Umschreibung oder Zusammenführung aller Abhängigkeiten."
+  },
+  {
+    "id": "K16",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Kompatibilitätsprofile",
+    "requirement": "Modell, Betriebssystem, vorhandene Klangdaten und Speicherbedarf berücksichtigen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "OS-Einträge werden je Modell gespeichert. Für eingetragenes OS 1.x bleibt Sampling-RAM verfügbar. Der Export mit Virtual Memory benötigt OS 2.0 oder neuer. Der belegte Gerätespeicher wird nicht automatisch ausgelesen."
+  },
+  {
+    "id": "K17",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Familie",
+    "requirement": "Ursprünglicher Kronos, X, 2, LS, Generation ab 2025 und entsprechende Sondermodelle als Entwicklungsziel.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "K18",
+    "section": "7. Kronos: Sound-Designer und Datei-Ausgabe",
+    "title": "Alte Firmwarestände",
+    "requirement": "Mindeststände und Funktionsgrenzen erst nach Daten-/Geräteprüfung freigeben; keine pauschale Garantie für jeden historischen Stand.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Die App prüft die manuell angegebene OS-Hauptversion vor UserBank-Exporten. Ältere Systeme benötigen den RAM-Weg. Eine Übernahme jeder historischen PCG-/SNG-Version ist nicht garantiert."
+  },
+  {
+    "id": "M01",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "MIDI-Ein-/Ausgänge",
+    "requirement": "Geräte, Ports und Kanäle wählen; automatische Erkennung unterstützen, manuelle Auswahl erhalten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "M02",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "MIDI-Zuordnung",
+    "requirement": "Für tatsächlich übertragene Noten/Controller geeignete Bedienzuordnungen vorsehen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "MIDI-Learn für Noten/CC, Start/Stopp, Dateiplätze, Pitch und Pegel. Pro Keyboard getrennt, Empfangskanal und CC-Schaltwerte 0/1 bzw. 0/127. SysEx- und beliebige Herstellerknöpfe nicht zugesagt. Native Tests offen."
+  },
+  {
+    "id": "M03",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Kein beliebiger Tastenanspruch",
+    "requirement": "Hardware-Tasten senden nicht automatisch jedes gewünschte Signal; nutzbare Zuordnungen je Profil testen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Nur tatsächlich gesendete Note-/CC-Signale sind anlernbar. Keine allgemeine Zusage für interne Keyboard-Tasten."
+  },
+  {
+    "id": "M04",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Ribbon",
+    "requirement": "Tonbeugung, Modulation, Expression, Filter beziehungsweise passende MIDI-Controller.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "M05",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Ribbon-Bedienung",
+    "requirement": "Direkte Positionssprünge, wiederholtes Antippen/Triller, Querformat und geräteabhängige Haptik.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Direktes Ribbon-Pitch-Bend, gehaltene Pitch-Triller mit Geschwindigkeit/Auslenkung, Rückkehr zur Mitte und optionale Positionshaptik geschrieben. Ausgangswechsel und Abbruch stoppen den Triller. Er erzeugt keine MIDI-Noten. Geräte-/MIDI-Timingtest offen."
+  },
+  {
+    "id": "M06",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Cent-Skalen",
+    "requirement": "Pro Ton einstellbar; Viertelton-Schnellwahl und Feineinstellung.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Lokale Cent-Skala und Exporte; Kronos User Octave Scale per SysEx/SYX. Neu Genos2 Main/Sub mit sechs ausdrücklichen Part-Schaltern, Empfang über Song-Pfad. Tyros5 nur dokumentierte XG-Song-Part-Skala, keine Panel-Voice-Zusage. Yamaha −64…+63, Kronos −99…+99 Cent, ohne stilles Kürzen. Keine Rücklesung/Hardwarebestätigung."
+  },
+  {
+    "id": "M07",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Skalen-Favoriten",
+    "requirement": "Benannte Speicher, Schnellwahl, iCloud-Abgleich und passende Übertragung an das Zielkeyboard.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "M08",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Skalen und Audiodateien",
+    "requirement": "Keyboard-Stimmung und Bearbeitung einer gemischten Audiodatei getrennt behandeln.",
+    "origin": "P",
+    "state": "Quellcode vorhanden",
+    "detail": "Sample-Zonen werden pro Taste gestimmt und in Exporte geschrieben. Live-Transpose einer gemischten Audiodatei bleibt ein globaler Pitch-Wert. MIDI-Oktavskala stimmt einzelne Keyboard-Noten, kein polyphones Umstimmen eines Mixes."
+  },
+  {
+    "id": "M09",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Allgemeine Exportformate",
+    "requirement": "WAV, SoundFont, SFZ, MPC-Keygroup, Logic EXS, Bitwig und DecentSampler als gewünschte Ziele.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "WAV, Slices mit SF2/MIDI, PCM16-SoundFont, SFZ, DecentSampler und Projekt-ZIP. Ab Build 19 zusätzlich Bitwig-Multisample, MPC-Keygroup (Hüllkurve/Filter angenähert) und Logic Sampler über SFZ. Ladetests in den Zielprogrammen offen."
+  },
+  {
+    "id": "M10",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Keyboard-Konverter",
+    "requirement": "Zunächst auf die drei Zielbereiche spezialisieren. Weitere Yamaha-/Korg-/Roland-Formate der Referenz als zusätzliche Konverterziele gesondert spezifizieren.",
+    "origin": "R/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19: Projekte › Für anderes Keyboard legt eine Kopie mit Audiodateien für Genos2, Tyros5 oder Kronos an. Dateiplätze, Setliste, Instrument und MIDI-Zuordnungen werden übernommen; gerätespezifische Exporte werden danach im Export neu erzeugt. Weitere Fremdformate bleiben offen."
+  },
+  {
+    "id": "M11",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Stapelverarbeitung",
+    "requirement": "Mehrere Umwandlungen gesammelt ausführen; Ergebnisse und Fehler je Datei anzeigen.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Eine gemeinsame Exportübersicht, Einzel-/Vier-Plätze-Stapelmodus, Ergebnisprotokoll je Datei. Keine zusätzliche doppelte Konverterseite."
+  },
+  {
+    "id": "M12",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Metadaten erhalten",
+    "requirement": "Noten-/Sample-Zuordnung, Anschlagsebenen und Loop-Informationen nur nach Formatprüfung übertragen.",
+    "origin": "R/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Nicht destruktive Originalkopie; korrigierbare Metadaten, begrenzte Manifeste und regenerierbarer Analyse-Cache. Daten-/Migrations-XCTests ergänzt, Apple-Ausführung offen."
+  },
+  {
+    "id": "M13",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Projektverwaltung",
+    "requirement": "Speichern, duplizieren, umbenennen; Dateiverknüpfungen und Profile zusammenhalten.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "M14",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "ZIP / Teilen",
+    "requirement": "Vollständige Projekt-/Exportpakete samt benötigter eigener Audiodaten ausgeben.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "M15",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Automatische Sicherung",
+    "requirement": "Bearbeitungsstände und wiederherstellbare Projektversionen vorsehen.",
+    "origin": "V",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Vorheriges gültiges Manifest als Sicherung; Rückfall beim Öffnen, beschädigtes Hauptmanifest überschreibt Sicherung nicht. Keine automatische iCloud-Synchronisation. XCTest ergänzt, noch nicht ausgeführt."
+  },
+  {
+    "id": "M16",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Einführungen",
+    "requirement": "Kurze geführte Hinweise pro Bereich; einfache Hauptansicht und zusätzliche Details bei Bedarf.",
+    "origin": "R",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "M17",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Komplete-Kontrol-Display",
+    "requirement": "Zusatzmodul aus dem Referenzumfang; eigenständige Kompatibilitätsprüfung.",
+    "origin": "R/P",
+    "state": "Außerhalb des festen iOS-Umfangs",
+    "detail": "Referenz-/Optionalpunkt. Festgelegt ist iPhone/iPad mit einem verbundenen Keyboard. Kein Mac-Systemaudio, Komplete-Kontrol-Display oder gleichzeitiger Mehr-Keyboard-Betrieb zugesagt."
+  },
+  {
+    "id": "M18",
+    "section": "8. MIDI, Skalen, Konverter und Projekte",
+    "title": "Mehrere Keyboards",
+    "requirement": "Der feste Live-Fall ist ein verbundenes Keyboard. Mehrfachversand aus der Referenz bleibt optionale Erweiterung.",
+    "origin": "R/P",
+    "state": "Außerhalb des festen iOS-Umfangs",
+    "detail": "Referenz-/Optionalpunkt. Festgelegt ist iPhone/iPad mit einem verbundenen Keyboard. Kein Mac-Systemaudio, Komplete-Kontrol-Display oder gleichzeitiger Mehr-Keyboard-Betrieb zugesagt."
+  },
+  {
+    "id": "H01",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Genos2 direkt",
+    "requirement": "USB-Audio/MIDI als erster Testweg vorsehen; Zusatzinterface nicht pauschal verlangen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H02",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Genos2 alternativ",
+    "requirement": "Separater Audioausgang in AUX IN und zusätzliche MIDI-Verbindung.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H03",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Tyros5 live",
+    "requirement": "MIDI über USB/DIN; App-Audio über separaten Audioausgang/Interface an AUX IN.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H04",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Kronos live",
+    "requirement": "USB-Audio/MIDI oder Audioeingänge plus MIDI, abhängig von geprüftem Modell/OS und Apple-Verbindung.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H05",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "iPhone-Testanschluss",
+    "requirement": "iPhone 14 Pro Max hat Lightning; Apple Lightning-auf-USB-3-Kamera-Adapter, USB-A/B-Datenkabel und Versorgung als Testaufbau vorsehen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H06",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "USB-C-Geräte",
+    "requirement": "Für neuere iPhones/iPads passende Daten-/Stromverbindung statt Lightning-Hinweis anzeigen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H07",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Hardware-Auswahl",
+    "requirement": "Keyboard-Profil und tatsächlich verfügbare Audio-/MIDI-Endpunkte zusammen auswerten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H08",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Status sauber benennen",
+    "requirement": "MIDI-Port, Clock-Empfang und Audioausgang getrennt anzeigen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H09",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Grenze der Erkennung",
+    "requirement": "Ein erkannter Audioausgang bestätigt nicht die analoge AUX- oder Mischpultverkabelung; dafür verständliche manuelle Prüfschritte.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H10",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Keine feste Interface-Bindung",
+    "requirement": "Geeignete Audio-/MIDI-Geräte auswählbar halten.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H11",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Optionale Interfaces",
+    "requirement": "UR22C für Stereo/MIDI und UR24C für zusätzlichen Cue-Weg als vorläufige Kandidaten; konkrete iOS-/Gerätekombination prüfen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Ab Build 19 optionaler Cue-Ausgang über die iOS-Mehrfachausgabe (z. B. USB-Interface plus Kopfhörer): „Vorhören“ spielt dann nur auf dem gewählten Ausgang, auch während der Live-Wiedergabe. UR22C/UR24C-Test am iPad steht aus."
+  },
+  {
+    "id": "H12",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Strom / längere Nutzung",
+    "requirement": "Passende Versorgung sowie Laden des Apple-Geräts im vorgesehenen Aufbau berücksichtigen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H13",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Abbruch / Wiederverbindung",
+    "requirement": "MIDI-/Audioverlust sichtbar machen; keine unerwartete Wiederaufnahme oder ungewollte Änderung des Audioziels.",
+    "origin": "V",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "H14",
+    "section": "9. Anschlüsse und verständliche Gerätehinweise",
+    "title": "Bluetooth",
+    "requirement": "Keine feste Voraussetzung für den kabelgebundenen Test- und Live-Aufbau.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G01",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Live-Mehrspur-Konflikt gelöst",
+    "requirement": "Die spätere Auswahl von vier Plätzen mit einer aktiven Datei gilt. Ein zusätzlicher paralleler Live-Modus ist nicht festgelegt.",
+    "origin": "F",
+    "state": "Quellcode vorhanden",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G02",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Automatik ist kein Beweis",
+    "requirement": "Erkennung/Beat-Raster an realen Dateien prüfen; Unsicherheit und Korrektur gehören zum Konzept.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G03",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Taktreferenz",
+    "requirement": "Tempo, Taktart und Taktanfang getrennt behandeln. Einstieg in einen laufenden Style benötigt eine bekannte Referenz.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G04",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Native Yamaha-Audioanteile",
+    "requirement": "Tempo-Folgen belegt; automatisches Folgen der Tonhöhe zu Akkorden nicht gegeben. Live-Pitch und native Ausgabe unterscheiden.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G05",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Echte Audio-Style-Erzeugung",
+    "requirement": "Ein sichtbarer Exportknopf in einer Referenz bestätigt keine korrekte eigene .aus-Erzeugung für Genos2 und Tyros5.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G06",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Kronos-Dateischreiber",
+    "requirement": "PCG/SNG und Sample-Verweise pro Daten-/OS-Version nachweisen; allumfassende Zusage erst nach Testmatrix.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G07",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Synthese-Vorschau",
+    "requirement": "Sample-Vorschau auf iOS und exakte Kronos-Engine-Wiedergabe sind unterschiedliche Aufgaben.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G08",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Mac-/iOS-Unterschied",
+    "requirement": "Mac-Systemtonaufnahme aus der Referenz nicht pauschal auf iPhone/iPad übertragen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G09",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Alle Modelle / alle Firmware",
+    "requirement": "Die Modellfamilie ist festes Ziel. Unterstützte historische Mindeststände sind noch offen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G10",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Ein Keyboard / Mehrfachversand",
+    "requirement": "Ein Keyboard ist der feste Live-Fall. Mehrfach-Ribbon-/Skalenversand aus der Referenz bleibt abzugrenzen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G11",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "iPad-Nachweis",
+    "requirement": "Erfolg auf dem Test-iPhone bestätigt noch keine iPad-Audio-/MIDI-Freigabe.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "G12",
+    "section": "10. Präzisierungen und technische Freigabepunkte",
+    "title": "Dateizugriff und Quellen",
+    "requirement": "Datei-/Ordnerimport, Formatprüfung und vollständige lokale Bereitstellung vor der Live-Wiedergabe eindeutig umsetzen.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Quellcode vorhanden. Der vorherige AUS-Import-Stand bestand je 35 iPhone-/iPad-Simulatorprüfungen; das ist keine Freigabe sämtlicher Anforderungen. Geräteprüfung für 0.7 steht aus."
+  },
+  {
+    "id": "Q01",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Erstes Gerät",
+    "requirement": "Installierbare signierte Beta startet auf iPhone 14 Pro Max mit iOS 26.0.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q02",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Vier / eins",
+    "requirement": "Vier Dateien vorbereiten; Wechsel und Bedienung führen nie zu vier parallelen Hauptdateien.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q03",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Automatische Analyse",
+    "requirement": "Dateien mit bekanntem Tempo/Start markieren; gemischte Musik, Intros und variable Tempi vergleichen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q04",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Taktstart",
+    "requirement": "Datei auf gewähltem Raster starten; Start nach Stopp und Einstieg bei laufendem Style getrennt testen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q05",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Tempoänderung",
+    "requirement": "Keyboard-Tempo während Wiedergabe ändern; Gleichlauf, Drift und hörbare Störungen messen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q06",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Manueller Pitch",
+    "requirement": "Während Wiedergabe pitchen, zurücksetzen und neu wählen; Tempo bleibt synchron, Keyboard-Transpose unverändert.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q07",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Parameter erhalten",
+    "requirement": "Projekt schließen/öffnen und Dateiplatz wechseln; Einstellungen bleiben dem richtigen Clip zugeordnet.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q08",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "iPhone / iPad",
+    "requirement": "Ansichten, Drehung, Touch-Bedienung und Audio/MIDI jeweils auf geeigneten echten Geräten prüfen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q09",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Verbindungswege",
+    "requirement": "Genos2 direkt; getrenntes Audio/MIDI; Tyros5- und Kronos-Profile separat prüfen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q10",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Störfälle",
+    "requirement": "Abgezogene Kabel, fehlender Clock, App-Unterbrechung und nicht lokal verfügbare Dateien werden verständlich behandelt.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q11",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Time Slice",
+    "requirement": "Schnittmarken/Stereo, Sample-Zuordnung und MIDI-Timing nach Export am Zielgerät vergleichen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q12",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Yamaha nativ",
+    "requirement": "Style/Sample-Pakete und Audio-Styles laden, zuordnen und bei Tempo-/Abschnittwechseln prüfen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q13",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Kronos nativ",
+    "requirement": "Program/Combi/Sample/Pattern-Paket je freigegebener Modell-/OS-Gruppe laden und Referenzen prüfen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q14",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Controller / Skalen",
+    "requirement": "Nur beabsichtigte Zielparts ändern; Pitch-Regler der Audiodatei davon getrennt halten.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q15",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Konverter / Archive",
+    "requirement": "Jeden freigegebenen Export zurücklesen beziehungsweise im Zielsystem öffnen; unvollständige Pakete erkennen.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "Q16",
+    "section": "11. Prüfplan für die spätere Umsetzung",
+    "title": "Längerer Live-Test",
+    "requirement": "Wiederholte Datei-/Tempo-/Pitch-Wechsel, Speicherbedarf und zuverlässigen Betrieb über längere Sitzungen beobachten.",
+    "origin": "P",
+    "state": "Abnahme ausstehend",
+    "detail": "Prüf-/Abnahmepunkt, keine zusätzliche App-Funktion. Code- und portable Nachweise sind im aktuellen Quellstandsbericht dokumentiert. Die Geräteabnahme ist noch nicht erfolgt."
+  },
+  {
+    "id": "P00",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Jetzt: Anforderungen",
+    "requirement": "Diesen Katalog konsolidieren; Live-Ansicht und Gerätehinweise als nächste Entwurfsunterlagen festlegen.",
+    "origin": "F",
+    "state": "Entwicklungsziel",
+    "detail": "Historischer Meilenstein, keine zusätzliche bedienbare App-Funktion. Aktueller Umfang und echte Lücken stehen im Quellstandsbericht 0.7. Noch keine Gesamt-Beta oder Veröffentlichung."
+  },
+  {
+    "id": "P01",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Erster technischer Nachweis",
+    "requirement": "Nach ausdrücklichem Start: iPhone/Genos2, ein aktiver Clip, Tempoanalyse, Synchronisation und manuelles Live-Pitch.",
+    "origin": "F",
+    "state": "Entwicklungsziel",
+    "detail": "Historischer Meilenstein, keine zusätzliche bedienbare App-Funktion. Aktueller Umfang und echte Lücken stehen im Quellstandsbericht 0.7. Noch keine Gesamt-Beta oder Veröffentlichung."
+  },
+  {
+    "id": "P02",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Time Slice / erste Exporte",
+    "requirement": "Kleine überprüfbare Yamaha-/Kronos-Beispielpakete erzeugen und am Gerät validieren.",
+    "origin": "F",
+    "state": "Entwicklungsziel",
+    "detail": "Historischer Meilenstein, keine zusätzliche bedienbare App-Funktion. Aktueller Umfang und echte Lücken stehen im Quellstandsbericht 0.7. Noch keine Gesamt-Beta oder Veröffentlichung."
+  },
+  {
+    "id": "P03",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Vollständige Editoren",
+    "requirement": "Sound-Designer, Style-/Pattern-Bearbeitung, Konverter, Bankverwaltung und weitere Referenzmodule ausbauen.",
+    "origin": "F",
+    "state": "Entwicklungsziel",
+    "detail": "Historischer Meilenstein, keine zusätzliche bedienbare App-Funktion. Aktueller Umfang und echte Lücken stehen im Quellstandsbericht 0.7. Noch keine Gesamt-Beta oder Veröffentlichung. Ab Build 19: Pattern-Werkzeuge (Transponieren, Quantisieren mit Stärke, Anschlag, Länge verdoppeln, Sortieren, Löschen) und PCG-Zusammenführung."
+  },
+  {
+    "id": "P04",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Breite Kompatibilität",
+    "requirement": "iPad, zusätzliche Verbindungswege und Kronos-Modell-/OS-Matrix prüfen.",
+    "origin": "F",
+    "state": "Entwicklungsziel",
+    "detail": "Historischer Meilenstein, keine zusätzliche bedienbare App-Funktion. Aktueller Umfang und echte Lücken stehen im Quellstandsbericht 0.7. Noch keine Gesamt-Beta oder Veröffentlichung."
+  },
+  {
+    "id": "P05",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "TestFlight",
+    "requirement": "Signierte Beta unter geeignetem Apple-Entwicklerkonto bereitstellen; Updates und Rückmeldungen berücksichtigen.",
+    "origin": "F",
+    "state": "Entwicklungsziel",
+    "detail": "Historischer Meilenstein, keine zusätzliche bedienbare App-Funktion. Aktueller Umfang und echte Lücken stehen im Quellstandsbericht 0.7. Noch keine Gesamt-Beta oder Veröffentlichung."
+  },
+  {
+    "id": "P06",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "App Store",
+    "requirement": "Nach erfolgreicher Prüfung öffentliche Fassung mit App-Review, Metadaten und festgelegtem Geschäftsmodell.",
+    "origin": "F",
+    "state": "Entwicklungsziel",
+    "detail": "Historischer Meilenstein, keine zusätzliche bedienbare App-Funktion. Aktueller Umfang und echte Lücken stehen im Quellstandsbericht 0.7. Noch keine Gesamt-Beta oder Veröffentlichung."
+  },
+  {
+    "id": "I01",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Spätere Testdaten",
+    "requirement": "Einige repräsentative eigene WAV/MP3-Dateien; normale und schwierige Beispiele mit bekannten BPM/Startpunkten, soweit vorhanden.",
+    "origin": "P",
+    "state": "Offen",
+    "detail": "Als Anforderung erhalten; keine fertige Implementierung. Nicht als Gerätefreigabe zu verstehen."
+  },
+  {
+    "id": "I02",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Klangbeispiele",
+    "requirement": "Referenzklänge/Programme und geeignete Beispiel-PCGs für den Kronos-Sound-Designer.",
+    "origin": "P",
+    "state": "Offen",
+    "detail": "Als Anforderung erhalten; keine fertige Implementierung. Nicht als Gerätefreigabe zu verstehen."
+  },
+  {
+    "id": "I03",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Gerätedaten für Tests",
+    "requirement": "Genos2-Firmware sowie verfügbare Tyros5-/Kronos-Testmodelle und deren Softwarestände.",
+    "origin": "P",
+    "state": "Offen",
+    "detail": "Als Anforderung erhalten; keine fertige Implementierung. Nicht als Gerätefreigabe zu verstehen."
+  },
+  {
+    "id": "I04",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Apple-Buildweg",
+    "requirement": "Mac/Xcode oder geeigneter macOS-Builddienst, Signierung und später Apple-Developer-Mitgliedschaft für TestFlight/App Store.",
+    "origin": "P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Privates GitHub-Repository und manueller macOS-Buildweg bestehen. Neue native Funktionen werden zuerst im Quellcode fertiggestellt; noch kein neuer Apple-Lauf für 0.4 ausgelöst."
+  },
+  {
+    "id": "I05",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Produktdetails später",
+    "requirement": "Name, Gestaltung, Preis/Freischaltung, genauer Umfang der ersten Beta und endgültige Dateigrenzen.",
+    "origin": "P",
+    "state": "Offen",
+    "detail": "Als Anforderung erhalten; keine fertige Implementierung. Nicht als Gerätefreigabe zu verstehen."
+  },
+  {
+    "id": "I06",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Noch nicht gekauft",
+    "requirement": "Kein Interface vorhanden. Zuerst konkret passende Verbindungswege prüfen; Hardwarehinweise in der App vorgesehen.",
+    "origin": "F",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Profilabhängige USB-/Audio-/MIDI-Anschlusshinweise im Quellcode. Tatsächliche Audio-Route wird angezeigt, analoge Kabel nicht automatisch erkennbar. Keine neue Hardware gekauft."
+  },
+  {
+    "id": "I07",
+    "section": "12. Umsetzungsvoraussetzungen und nächste Schritte",
+    "title": "Grundsatzangaben",
+    "requirement": "Für die weitere Funktions- und Oberflächenplanung reichen die bisherigen Angaben. Keine erneute Modellbeschränkung des Kronos-Ziels nötig.",
+    "origin": "F",
+    "state": "Offen",
+    "detail": "Als Anforderung erhalten; keine fertige Implementierung. Nicht als Gerätefreigabe zu verstehen."
+  },
+  {
+    "id": "E01",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Native Oberfläche",
+    "requirement": "Adaptive iPhone-/iPad-Oberfläche, etwa mit SwiftUI; iOS 26.0 des ersten Testgeräts berücksichtigen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Native iPhone-/iPad-Oberfläche vorhanden. Die Prüfung von Layout und Bedienung auf echten Geräten steht aus."
+  },
+  {
+    "id": "E02",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Projektmodell",
+    "requirement": "Vier Clip-Plätze, aktive Auswahl, Pitch, BPM, Beat-/Taktmarken, Ausschnitte, Geräteprofil und Dateiverweise gemeinsam speichern.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Projektformat 3 mit Migration von 1/2, vier Plätzen, Medien, Szenen, Takt-Nenner und profilbezogenem MIDI-Learn. Metadaten- und Wiederherstellungstests geschrieben; noch kein Apple-Test."
+  },
+  {
+    "id": "E03",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Audio-Wiedergabe",
+    "requirement": "Eigene Wiedergabe-/Verarbeitungsstrecke für die aktive Datei; optional getrenntes Cue; Route und Unterbrechungen verwalten.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Audio-Engine und Sample-Stimmen im Quellcode; separater Cue und Gerätefreigabe offen."
+  },
+  {
+    "id": "E04",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "DSP-Auswahl",
+    "requirement": "Tempo/Pitch unabhängig verarbeiten; Apple-Bausteine als Kandidat, tatsächliche Qualität/Latenz sowie zusätzliche Verfahren prüfen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Apple-TimePitch eingebunden. Keine nachgewiesenen Klangqualitäts-/Latenzmessungen."
+  },
+  {
+    "id": "E05",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Analyse-Arbeitsschritt",
+    "requirement": "Tempo, Beat-Raster und Taktanfang vor Live-Wiedergabe vorbereiten; Ergebnisse zwischenspeichern und korrigierbar halten.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Analyseversion 4: 10/11 externe WAV-Tempofälle innerhalb ±0,05 BPM, 76 portable Kernprüfungen bestanden. Ein Bass-Loop bleibt unbekannt; falsche Phrase-als-Beat-Vorschläge werden unterdrückt. Vorherige automatische Werte benötigen erneute Prüfung. Kein Apple-Dekoder-/Geräte-/Driftnachweis; variable Tempo-Maps und Downbeat-Klassifikation offen."
+  },
+  {
+    "id": "E06",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "MIDI-Zeitbasis",
+    "requirement": "Timestamp-basierte Clock-/Transportverarbeitung und geglättete Tempoverfolgung; pro Gerät eine eindeutige Taktquelle.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "MIDI-Clock/SPP mit Host-Timestamps und kontinuierlicher begrenzter Audio-Phasennachregelung im Quellcode. Simulierte Langzeitläufe und frühere Apple-Kernprüfungen bestanden; reale Latenz, Jitter und Langzeit-Hörtest weiterhin offen."
+  },
+  {
+    "id": "E07",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Geräteprofile",
+    "requirement": "MIDI-Zuordnungen, Firmware-/Datenversion, Speicher-/Klangvoraussetzungen und Anschluss-Hinweise getrennt von der Oberfläche halten.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Profile und gerätespezifische Hinweise vorhanden; native Format-/Firmwarefreigaben offen."
+  },
+  {
+    "id": "E08",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Dateiformat-Module",
+    "requirement": "Importer/Exporter je Format; gültige Ausgangsdateien, Parameterbereiche und Referenzen prüfen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Importer/Exporter für offene Formate, PCM-SF2/KMP/KSF-Import, Yamaha-PPF, experimentelle AUS, Kronos-PCG-Editor, MIDI-/Audio-SNG und neue User-Patterns/RPPR geschrieben. Native PPI/CPI, vollständige Drum-Voice-/Registrierungsformate, UserBank-Streaming und vollständige Bankreferenz-Relokierung bleiben offen."
+  },
+  {
+    "id": "E09",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Sound-Designer-Modell",
+    "requirement": "Sample-Instrumente und native Kronos-Engine-Parameter getrennt repräsentieren; Vorschau und Export nicht gleichsetzen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Sample-Instrumentenmodell getrennt von nativen HD-1-/EXi-/Combi-PCG-Parametern. Nativer Editor arbeitet an einer eigenen Vorlage; Sample-Vorschau emuliert keine Kronos-Synthese-Engines."
+  },
+  {
+    "id": "E10",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Dateien und Synchronisation",
+    "requirement": "iOS-Dateiauswahl, lokale Live-Kopien, iCloud-Abgleich und vollständige Exportpakete.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Lokale Kopien, Bibliothek, Projekt-ZIPs und Dateidialoge; automatischer iCloud-Projektabgleich offen."
+  },
+  {
+    "id": "E11",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Leistungsgrenzen",
+    "requirement": "Maximale Clip-Länge/Dateigröße, Sample-Stimmenzahl sowie Pitch-/Tempobereich anhand realer Messungen festlegen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Vorläufige Größen-/Stimmenlimits im Code, noch keine belastbare Gerätemessung."
+  },
+  {
+    "id": "E12",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Diagnose",
+    "requirement": "Verbindungsstatus, Analysefehler und Exportberichte so erfassen, dass konkrete Probleme nachvollziehbar sind.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Status/Fehler/Exportberichte vorhanden, umfassende Diagnose und Gerätemessung offen."
+  },
+  {
+    "id": "E13",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Abhängigkeiten",
+    "requirement": "Geeignete Audio-/Analysebausteine nach Qualität, Plattformunterstützung, Pflege und Eignung für die geplante Veröffentlichung wählen.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Apple-Frameworks und eigener getesteter C++-Kern; Qualitäts-/Plattformprüfung unvollständig."
+  },
+  {
+    "id": "E14",
+    "section": "13. Technische Bausteine für die spätere Entwicklung",
+    "title": "Build und Veröffentlichung",
+    "requirement": "Reproduzierbarer macOS-Buildweg, Signierung, TestFlight und spätere App-Store-Abgabe; kein iOS-Build in diesem Planungsschritt.",
+    "origin": "V/P",
+    "state": "Teilumfang im Quellcode",
+    "detail": "Die private Version 0.7.0 ist für den Test mit persönlicher Signierung vorgesehen. Keine Veröffentlichung im App Store."
+  }
+]
