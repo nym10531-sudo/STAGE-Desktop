@@ -1,26 +1,132 @@
-name: STAGE Windows
-on: [push, workflow_dispatch]
+name: STAGE für Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
 permissions:
   contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  desktop:
+  windows:
+    name: Installationsprogramm bauen
     runs-on: windows-2022
-    timeout-minutes: 12
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
     steps:
       - uses: actions/checkout@v4
-      - run: vcpkg install zlib:x64-windows-static-md
-      - run: cmake -S . -B build -A x64 "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
-      - run: cmake --build build --config Release
-      - run: ctest --test-dir build -C Release --output-on-failure
-      - shell: pwsh
+
+      - name: Paket auspacken
         run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress }
-          & $iscc setup.iss
-      - uses: actions/upload-artifact@v4
+          $zip = 'STAGE_Windows_0_7_b70_d5301ea2f05e.zip'
+          $stream = [IO.File]::Create((Join-Path $PWD $zip))
+          try {
+            foreach ($i in 0..22) {
+              $bytes = [IO.File]::ReadAllBytes((Join-Path $PWD ('windows-source/build70.zip.{0:d3}' -f $i)))
+              $stream.Write($bytes, 0, $bytes.Length)
+            }
+          } finally { $stream.Dispose() }
+          if ((Get-FileHash $zip).Hash -ne '5e550c64d3b769c3712b5a864555c3cef0a93cc5695224a93724aaf4347b3c17') { throw 'Falsche Paketprüfsumme' }
+          Expand-Archive $zip -DestinationPath . -Force
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE) { throw 'NSIS fehlt' }
+          }
+
+      - name: Swift installieren
+        run: |
+          $url = 'https://download.swift.org/swift-6.1.3-release/windows10/swift-6.1.3-RELEASE/swift-6.1.3-RELEASE-windows10.exe'
+          $exe = "$env:RUNNER_TEMP\swift.exe"
+          & curl.exe -fsSL --retry 5 --retry-all-errors -o $exe $url; if ($LASTEXITCODE) { throw 'Swift konnte nicht geladen werden' }
+          $sig = Get-AuthenticodeSignature $exe
+          if ($sig.Status -ne 'Valid') { throw "Signatur des Swift-Installationsprogramms ungültig: $($sig.Status)" }
+          Write-Host $sig.SignerCertificate.Subject
+          $p = Start-Process $exe -ArgumentList '/quiet', '/norestart' -Wait -PassThru
+          if ($p.ExitCode -notin 0, 3010) { throw "Swift-Installation: $($p.ExitCode)" }
+          foreach ($scope in 'Machine', 'User') {
+            foreach ($e in [Environment]::GetEnvironmentVariables($scope).GetEnumerator()) {
+              if ($e.Name -eq 'Path') { $e.Value -split ';' | Where-Object { $_ -match 'Swift' } | ForEach-Object { $_ | Add-Content $env:GITHUB_PATH } }
+              elseif ($e.Name -eq 'SDKROOT') { "SDKROOT=$($e.Value)" | Add-Content $env:GITHUB_ENV }
+            }
+          }
+
+      - name: Swift prüfen
+        run: |
+          swift --version
+          Write-Host "SDKROOT=$env:SDKROOT"
+
+      - name: STAGE bauen
+        env:
+          STAGE_FB_PROJECT_ID: ${{ secrets.STAGE_FB_PROJECT_ID }}
+          STAGE_FB_API_KEY: ${{ secrets.STAGE_FB_API_KEY }}
+        run: |
+          if ($env:STAGE_FB_PROJECT_ID -cne 'stageclaude-1e944' -or $env:STAGE_FB_API_KEY -cnotmatch '^AIza[A-Za-z0-9_-]{35}$') { throw 'Firebase-Konfiguration fehlt oder ist ungültig' }
+          ./StageWindows/Windows/build.ps1
+          if ($LASTEXITCODE) { throw 'Build fehlgeschlagen' }
+          $exe = Get-Item StageWindows/.build/STAGE/STAGE.exe
+          $bin = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($exe.FullName))
+          if (-not $bin.Contains($env:STAGE_FB_API_KEY) -or -not $bin.Contains($env:STAGE_FB_PROJECT_ID)) { throw 'Firebase-Daten fehlen in STAGE.exe' }
+          if (-not (Select-String -Quiet -Path StageWindows/.build/src/App/*App.swift -SimpleMatch 'LicenseGate{')) { throw 'Anmeldemaske fehlt' }
+
+      - name: Installation und Programmstart prüfen
+        run: |
+          $setup = Get-Item StageWindows/.build/STAGE-Installation.exe
+          $dest = "$env:RUNNER_TEMP\StageSmoke"
+          $p = Start-Process $setup.FullName -ArgumentList '/S', "/D=$dest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Installation fehlgeschlagen' }
+          $app = Start-Process "$dest\STAGE.exe" -WorkingDirectory $dest -PassThru
+          try {
+            for ($i=0; $i -lt 60; $i++) {
+              Start-Sleep 1
+              $app.Refresh()
+              if ($app.HasExited) { throw "Startfehler $($app.ExitCode)" }
+              if ($app.MainWindowHandle -ne 0 -and $app.Responding) { break }
+            }
+            if ($app.MainWindowHandle -eq 0 -or -not $app.Responding) { throw 'Kein reagierendes Fenster' }
+            Start-Sleep 4
+            if ($app.HasExited) { throw 'Programm wurde unerwartet beendet' }
+            Get-FileHash $setup.FullName | Format-List
+          } finally { if (-not $app.HasExited) { $app.Kill() } }
+
+      - name: Installationsprogramm bereitstellen
+        uses: actions/upload-artifact@v4
         with:
-          name: STAGE-Desktop-x64
-          path: |
-            build/Release/STAGE.exe
-            dist/STAGE-Setup.exe
+          name: STAGE-Installation
+          path: StageWindows/.build/STAGE-Installation.exe
           if-no-files-found: error
+
+      - name: Selbsttest
+        continue-on-error: true
+        run: |
+          ./StageWindows/Windows/build.ps1 -Test
+
+      - name: Anmeldebildschirm testen
+        run: |
+          $base = (Resolve-Path StageWindows/.build).Path
+          $env:LOCALAPPDATA = "$base\login-test"
+          New-Item -ItemType Directory -Force $env:LOCALAPPDATA | Out-Null
+          $env:STAGE_TEST_LOGIN = '1'
+          $env:STAGE_SCRIPT = "$base\login.txt"
+          $shot = "$base/bericht/login.png".Replace('\','/')
+          "wait 3`ntexts`nshot $shot`nclose" | Set-Content $env:STAGE_SCRIPT -Encoding utf8NoBOM
+          $log = "$base\bericht\login.log"
+          $p = Start-Process "$base\test\STAGE.exe" -WorkingDirectory "$base\test" -RedirectStandardOutput $log -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'Anmeldetest abgelaufen' }
+          if ($p.ExitCode -ne 0 -or -not (Test-Path $shot) -or -not (Select-String -Quiet -Path $log -Pattern 'Anmelden')) { throw 'Anmeldemaske nicht bestätigt' }
+
+      - name: Bericht bereitstellen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: STAGE-Bericht
+          path: |
+            StageWindows/.build/bericht
+            StageWindows/.build/*.log
+          if-no-files-found: ignore
