@@ -34,7 +34,10 @@ for name in ['STAGE.exe','STAGE-Setup.exe']:
             imports.add(text(offset(read(th,'<Q'))+2));th+=8;iat+=8
         p+=20
     if name=='STAGE.exe':
-        assert {'waveOutWrite','GetOpenFileNameW','midiInStart','CreateWindowExW'}<=imports
+        assert {'waveInStart','waveInReset','waveOutWrite','GetOpenFileNameW','midiInStart','CreateWindowExW'}<=imports
     else:
         assert b.count(app)==1 and 'WriteFile' in imports
     print(name,len(imports),'imports',hashlib.sha256(b).hexdigest())
+for part in ['Sample\0*.wav;*.aus;*.ksf\0\0','PCG\0*.stagedesk;*.zip;*.pcg\0\0','Set\0*.stagedesk\0\0']:
+    assert part.encode('utf-16le') in app,part
+print('UTF-16 file filters OK')

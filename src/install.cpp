@@ -3,7 +3,7 @@ extern "C" const unsigned char _binary_STAGE_exe_start[],_binary_STAGE_exe_end[]
 // Single-user portable installation in the user's Programs menu.
 extern "C" void stageMain(){
     wchar_t file[320]{};
-    S title=L"STAGE Desktop · Vorschau 0.1";
+    S title=L"STAGE Desktop · Vorschau 0.2";
     if(SHGetFolderPathW(nullptr,0x8002,nullptr,0,file)!=0){
         MessageBoxW(nullptr,L"Das persönliche Startmenü ist nicht verfügbar.",title,16);ExitProcess(1);
     }
@@ -12,7 +12,7 @@ extern "C" void stageMain(){
     int answer=MessageBoxW(nullptr,exists?
         L"STAGE Desktop ist vorhanden.\n\nJa – Vorschau aktualisieren\nNein – Vorschau entfernen\nAbbrechen – unverändert lassen":
         L"STAGE Desktop für diesen Benutzer direkt im Startmenü installieren?\n\nDiese Vorschau enthält den Live-Mixer. Keine Freigabe für Bühnenbetrieb.",title,exists?0x223:0x21);
-    if(answer==2)ExitProcess(0);
+    if(answer==0||answer==2)ExitProcess(0);
     if(answer==7){
         if(MessageBoxW(nullptr,L"STAGE Desktop Preview wirklich entfernen? Musikdateien bleiben erhalten.",title,0x124)!=6)ExitProcess(0);
         if(DeleteFileW(file)){MessageBoxW(nullptr,L"Vorschau entfernt.",title,64);ExitProcess(0);}

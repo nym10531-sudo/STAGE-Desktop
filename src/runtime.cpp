@@ -21,3 +21,14 @@ namespace std{
 extern "C" double round(double x) noexcept{return double(llround(x));}
 namespace std {const nothrow_t nothrow{};}
 void* operator new(std::size_t n,const std::nothrow_t&)noexcept{return std::malloc(n);}
+#include <cmath>
+extern "C" int __popcountdi2(unsigned long long x){int n=0;while(x){x&=x-1;n++;}return n;}
+extern "C" long lround(double v)noexcept{return llround(v);}
+extern "C" double log2(double v)noexcept{return std::log(v)/.6931471805599453;}
+extern "C" double log1p(double v)noexcept{return std::log(1+v);}
+extern "C" double remainder(double x,double y)noexcept{return x-round(x/y)*y;}
+extern "C" double copysign(double x,double y)noexcept{return y<0?-std::abs(x):std::abs(x);}
+extern "C" float sqrtf(float x) noexcept{return float(std::sqrt(double(x)));}
+void* operator new[](std::size_t n){return ::operator new(n);}
+void operator delete[](void* p)noexcept{::operator delete(p);}
+void operator delete[](void* p,std::size_t)noexcept{::operator delete(p);}

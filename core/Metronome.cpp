@@ -23,7 +23,7 @@ extern "C" STClick*st_click_create(void){return new(std::nothrow) STClick;}
 extern "C" void st_click_destroy(STClick*c){delete c;}
 extern "C" int st_click_set(STClick*c,int enabled,double host,double quarter,double bpm,int num,int den,double gain,double latency,uint64_t epoch){
     if(!c||(enabled!=0&&enabled!=1)||!std::isfinite(host)||host<0||!std::isfinite(quarter)||std::abs(quarter)>1e9||
-       !std::isfinite(bpm)||bpm<20||bpm>600||num<1||num>16||
+       !std::isfinite(bpm)||bpm<20||bpm>600||num<1||num>32||
        (den!=1&&den!=2&&den!=4&&den!=8&&den!=16&&den!=32)||
        !std::isfinite(gain)||gain<0||gain>.3||!std::isfinite(latency)||latency<0||latency>2)return 0;
     c->serial.fetch_add(1,std::memory_order_acq_rel);

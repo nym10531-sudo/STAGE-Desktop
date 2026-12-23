@@ -14,7 +14,10 @@ int main(){
     m.mode=2;m.play(0);m.render(s,1);assert(m.current==0);
     m.stop();m.render(s,1);assert(!s[0]);v.pop_back();
     assert(!wav(v).frames());
-    auto backup=saveSet(m);Mixer restored;
+    Settings options;options.masks[0]=7;options.bindings[0]=257;options.parts[0]=2;options.channel=13;
+    auto extended=saveSet(m,&options);Mixer restored;Settings reopened;
+    assert(restoreSet(extended,restored,&reopened)&&reopened.masks[0]==7&&reopened.bindings[0]==257&&reopened.parts[0]==2&&reopened.channel==13);
+    auto backup=saveSet(m);
     assert(restoreSet(backup,restored)&&restored.master==4&&restored.tracks[0].audio==m.tracks[0].audio);
     backup[78]^=1;assert(!restoreSet(backup,restored));
     v.push_back(64);
@@ -25,10 +28,11 @@ int main(){
         put(data.size(),4);put(data.size(),4);put(name.size(),2);put(0,2);
         zip.insert(zip.end(),name.begin(),name.end());zip.insert(zip.end(),data.begin(),data.end());
     };
-    std::string json=R"({"name":"Set A","master":0.8,"beatsPerBar":7,"beatUnit":8,"clips":[{},{"asset":"abc.wav","analysis":{"bpm":117},"volume":0.7,"loop":false},{},{}]})";
+    std::string json=R"({"name":"Set A","scenes":[{"name":"Stück","bpm":100,"slots":[{"clipID":"abc","volume":0.5},{},{},{}]}],"master":0.8,"beatsPerBar":7,"beatUnit":8,"clips":[{},{"id":"abc","asset":"abc.wav","analysis":{"bpm":117},"volume":0.7,"loop":false},{},{}]})";
     entry("project.stageproject",{(const uint8_t*)json.data(),json.size()});entry("Assets/abc.wav",v);
     assert(loadProject(zip,restored));auto&t=restored.tracks[1];
     assert(restored.master==.8&&restored.bar()==3.5&&t.bpm==117&&std::abs(t.gain-.7)<1e-8&&!t.loop&&t.frames()==1);
+    assert(loadProject(zip,restored,0)&&restored.bpm==100&&restored.tracks[0].gain==.5&&restored.tracks[0].frames()==1);
     restored.master=1.5;zip.back()^=1;
     assert(!loadProject(zip,restored)&&restored.master==1.5);
     for(size_t n=0;n<zip.size();n++)assert(!loadProject(Bytes(zip).first(n),restored));

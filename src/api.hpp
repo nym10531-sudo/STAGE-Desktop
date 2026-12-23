@@ -50,3 +50,24 @@ inline void add(wchar_t* to,S from,int cap=260){
     int i=0;while(i<cap&&to[i])i++;if(i<cap)copyText(to+i,from,cap-i);
 }
 inline S baseName(S path){S base=path;while(*path){if(*path==L'\\')base=path+1;path++;}return base;}
+extern "C" {
+H CreateMenu();H CreatePopupMenu();I AppendMenuW(H,U,W,S);I SetMenu(H,H);I DrawMenuBar(H);
+U CheckMenuItem(H,U,U);I ModifyMenuW(H,U,U,W,S);I PostMessageW(H,U,W,L);
+short GetKeyState(I);I DestroyWindow(H);
+U midiOutGetNumDevs();U midiOutGetDevCapsW(W,Device*,U);U midiOutOpen(H*,U,W,W,U);
+U midiOutShortMsg(H,U);U midiOutReset(H);U midiOutClose(H);
+}
+#pragma pack(push,1)
+struct MidiHeader{uint8_t* bytes;U length,recorded;W user;volatile U flags;H next;W reserved;U offset;W extra[8];};
+#pragma pack(pop)
+static_assert(sizeof(MidiHeader)==112);
+extern "C" {
+U midiOutPrepareHeader(H,MidiHeader*,U);U midiOutUnprepareHeader(H,MidiHeader*,U);U midiOutLongMsg(H,MidiHeader*,U);
+I GetClientRect(H,Rect*);H GetDC(H);I ReleaseDC(H,H);I EnableWindow(H,I);H SetFocus(H);
+I MultiByteToWideChar(U,U,const char*,I,wchar_t*,I);
+}
+extern "C" {
+U waveInGetNumDevs();U waveInGetDevCapsW(W,Device*,U);U waveInOpen(H*,U,Format*,W,W,U);
+U waveInPrepareHeader(H,Header*,U);U waveInUnprepareHeader(H,Header*,U);
+U waveInAddBuffer(H,Header*,U);U waveInStart(H);U waveInStop(H);U waveInReset(H);U waveInClose(H);
+}

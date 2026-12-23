@@ -57,14 +57,34 @@ struct Mixer {
     std::array<Track,4> tracks;
     int current=-1,next=-1,mode=1,num=4,den=4;
     double adjust=1;
+    int tail=-1,fade=0;
+    double tailPos=0;
+    void detach(int i){
+        if(current==i)stop();
+        if(next==i)next=-1;
+        if(tail==i){fade=0;tail=-1;}
+    }
+    void transition(){
+        tail=current;tailPos=pos;
+        fade=tail>=0&&tracks[tail].frames()>=480?240:0;
+    }
+    void follow(double q){
+        double correction=st_sync_rate(1,q*60/bpm,quarter*60/bpm);
+        if(correction>0)adjust=correction;
+        else if(current>=0&&tracks[current].loop){
+            auto&t=tracks[current];transition();quarter=q;adjust=1;stretching=false;
+            pos=std::fmod(q*60/t.bpm*t.hz,double(t.frames()));
+            if(next>=0)due=(std::floor(q/bar())+1)*bar();
+        }
+    }
     double pos=0,quarter=0,due=0,bpm=100,master=1,limiter=1;
     double bar()const{return num*4./den;}
-    void stop(){current=next=-1;quarter=pos=0;adjust=1;stretching=false;}
+    void stop(){tail=-1;fade=0;current=next=-1;quarter=pos=0;adjust=1;stretching=false;}
     void play(int i){
         if(!tracks[i].frames())return;
         if(current<0||mode==0){
             if(current<0)quarter=0;
-            auto &t=tracks[i];current=i;next=-1;stretching=false;
+            transition();auto &t=tracks[i];current=i;next=-1;stretching=false;
             pos=t.loop?std::fmod(quarter*60/t.bpm*t.hz,double(t.frames())):0;
         }else if(next==i)next=-1;
         else{
@@ -115,7 +135,7 @@ struct Mixer {
     void render(int16_t* out,int count,const float* click=nullptr){
         for(int j=0;j<count;++j,out+=2){
             out[0]=out[1]=0;
-            if(next>=0&&quarter+1e-8>=due){current=next;next=-1;pos=0;stretching=false;}
+            if(next>=0&&quarter+1e-8>=due){transition();current=next;next=-1;pos=0;stretching=false;}
             if(current<0){if(next>=0)quarter+=adjust*bpm/2880000;continue;}
             auto &t=tracks[current];auto n=t.frames();
             if(!n){stop();continue;}
@@ -132,7 +152,13 @@ struct Mixer {
                 double step=t.hz/48000.*std::pow(2.,t.pitch/12.);
                 stretch(t,step,s);
             }
-            for(double &v:s)v=(v*t.gain+(click?click[j]:0))*master;
+            for(double &v:s)v*=t.gain;
+            if(fade&&tail>=0){
+                auto& prior=tracks[tail];double f=fade/240.;
+                for(int k=0;k<2;k++)s[k]=s[k]*(1-f)+sample(prior,tailPos,k)*prior.gain*f;
+                tailPos+=prior.hz/48000.*bpm/prior.bpm;--fade;
+            }
+            for(double &v:s)v=(v+(click?click[j]:0))*master;
             limiter=std::min(limiter+.0001,1/std::max({1.,std::abs(s[0]),std::abs(s[1])}));
             for(int k=0;k<2;k++)out[k]=int16_t(std::clamp(s[k]*limiter,-1.,1.)*32767);
             pos+=t.hz/48000.*adjust*bpm/t.bpm;

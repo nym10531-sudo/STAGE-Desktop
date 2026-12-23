@@ -1,6 +1,6 @@
 [Setup]
 AppName=STAGE Desktop Preview
-AppVersion=0.1.0
+AppVersion=0.2.0
 DefaultDirName={localappdata}\Programs\STAGE Desktop Preview
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible

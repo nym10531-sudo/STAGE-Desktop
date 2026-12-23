@@ -1,5 +1,6 @@
 #include "api.hpp"
-#include "project.hpp"
+#include "exchange.hpp"
+#include <atomic>
 using namespace live;
 namespace {
 H mainWin,instance,font,heading,background,devices,midiList,label,masterLabel,tempoLabel;
@@ -12,7 +13,23 @@ STClick* metronome;
 H clickBtn,pitchBtn[4];
 bool clicking=false;
 Mixer* deck;
-bool quit=false,broken=false;
+bool quit=false,broken=false,failed=false,dirty=false,stageLock=false;
+bool clockLost=false;
+double lostAt=-1,deviceStart=0;
+int selected=0,audioChoice=0,midiChoice=0;
+void command(int,int);
+void refresh();
+void midiData(W,L,double=-1,double=0);
+void capture(const int16_t*,int);
+struct Pulse{H port;U bytes,ms;};
+Pulse ring[2048];
+std::atomic<unsigned> head{0},readIndex{0};
+void inCallback(H port,U msg,W,W bytes,W ms){
+    if(msg!=0x3c3&&msg!=0x3cc)return;
+    unsigned h=head.load(std::memory_order_relaxed),n=(h+1)%2048;
+    if(n==readIndex.load(std::memory_order_acquire))return;
+    ring[h]={port,U(bytes),U(ms)};head.store(n,std::memory_order_release);
+}
 int armed=-1;
 double lastPulse=-1,clockStart=0;
 int64_t frequency;
@@ -26,27 +43,45 @@ void set(H h,S s){
     if(before[i]!=s[i]){SetWindowTextW(h,s);InvalidateRect(h,nullptr,1);}
 }
 void error(S s){MessageBoxW(mainWin,s,L"STAGE Desktop",48);}
-void stop(){deck->stop();armed=-1;}
+std::atomic<U> transportEpoch{0};
+void stop(){deck->stop();armed=-1;++transportEpoch;}
 constexpr int frames=240,buffers=5;
 Header headers[buffers];
 int16_t samples[buffers][frames*2];
+void events(double nowTime){
+    int queued=0;
+    for(auto& h:headers)if(h.flags&16)queued++;
+    auto r=readIndex.load(std::memory_order_relaxed),end=head.load(std::memory_order_acquire);
+    while(r!=end){
+        auto e=ring[r];r=(r+1)%2048;
+        if(!input||e.port!=input)continue;
+        if((e.bytes&255)>=0xf0){
+            double t=deviceStart+e.ms*.001;
+            midiData(W(e.port),e.bytes,t,std::clamp(nowTime-t+queued*.005,0.,.12));
+        }else PostMessageW(mainWin,0x8101,e.bytes,0);
+    }
+    readIndex.store(r,std::memory_order_release);
+}
 U pump(H){
     int i=0;
     while(true){
         {
             Lock lock;
             if(quit)return 0;
+            events(now());
             auto &h=headers[i];
             if(!(h.flags&16)){
                 double t=now();
-                if(input&&lastPulse>=0&&t-lastPulse>.5&&deck->current>=0){
-                    if(t-lastPulse>120*deck->bar()/deck->bpm){stop();broken=true;}
+                if(input&&lastPulse>=0&&(t-lastPulse>.5||clockLost)&&(deck->current>=0||deck->next>=0)){
+                    if(lostAt<0)lostAt=lastPulse;
+                    if(t-lostAt>120*deck->bar()/deck->bpm){stop();clockLost=true;}
                 }
                 float click[frames]{};
                 st_click_set(metronome,clicking&&deck->current>=0,0,deck->quarter,deck->bpm*deck->adjust,deck->num,deck->den,.13,0,1);
                 st_click_render(metronome,0,48000,click,frames);
                 deck->render(samples[i],frames,click);
-                if(waveOutWrite(output,&h,sizeof h)){broken=true;stop();return 1;}
+                capture(samples[i],frames);
+                if(waveOutWrite(output,&h,sizeof h)){broken=failed=true;stop();return 1;}
                 i=(i+1)%buffers;continue;
             }
         }
@@ -64,54 +99,73 @@ void closeOutput(){
 }
 void openOutput(){
     closeOutput();
-    U id=U(SendMessageW(devices,0x147,0,0)-1);
+    audioChoice=int(SendMessageW(devices,0x147,0,0));U id=U(audioChoice-1);
     Format f{1,2,48000,192000,4,16,0};
     if(waveOutOpen(&output,id,&f,0,0,0)){output=nullptr;error(L"Audioausgang nicht verfügbar. Anderen Ausgang wählen.");return;}
     for(int i=0;i<buffers;i++){
         headers[i]={samples[i],frames*4};
         if(waveOutPrepareHeader(output,&headers[i],sizeof(Header))){closeOutput();error(L"Audiopuffer nicht verfügbar.");return;}
     }
-    {Lock l;quit=false;broken=false;}
+    {Lock l;quit=false;failed=broken=false;}
     thread=CreateThread(nullptr,0,pump,nullptr,0,nullptr);
     if(!thread){closeOutput();error(L"Audio konnte nicht gestartet werden.");}
 }
-void midiData(W src,L data){
+void midiData(W src,L data,double stamp,double ahead){
     if(H(src)!=input)return;
     Lock lock;
     auto b=uint8_t(data);
-    auto t=now();
-    if(b==0xfa){if(deck->current>=0)armed=deck->current;deck->stop();clockStart=t;}
-    if(b==0xfc)stop();
+    auto t=stamp<0?now():stamp;
+    if(b==0xfa){clockLost=false;lostAt=-1;if(deck->next>=0)armed=deck->next;else if(deck->current>=0)armed=deck->current;deck->stop();++transportEpoch;clockStart=t;}
+    if(b==0xfc){stop();PostMessageW(mainWin,0x8102,0,0);}
     st_clock_byte(clockIn,b,t);
     if(b==0xf2){st_clock_byte(clockIn,uint8_t(data>>8),t);st_clock_byte(clockIn,uint8_t(data>>16),t);}
     if(b!=0xf8)return;
+    if(!st_clock_position_known(clockIn)&&st_clock_running(clockIn)){
+        if(lostAt<0)lostAt=lastPulse;
+        clockLost=true;
+    }else if(st_clock_position_known(clockIn)){clockLost=false;lostAt=-1;}
     lastPulse=t;
     double rate=st_clock_bpm(clockIn);
     if(rate>=20&&rate<=400)deck->bpm=int(rate+.5);
     if(!st_clock_running(clockIn)||!st_clock_position_known(clockIn))return;
-    if(armed>=0){deck->play(armed);armed=-1;broken=false;}
+    if(armed>=0&&!failed){
+        deck->play(armed);armed=-1;broken=false;
+        if(deck->current>=0){
+            auto&t=deck->tracks[deck->current];
+            auto q=st_clock_ticks(clockIn)/24.+ahead*deck->bpm/60;
+            deck->quarter=q;
+            if(t.loop)deck->pos=std::fmod(q*60/t.bpm*t.hz,double(t.frames()));
+        }
+    }
     if(deck->current>=0||deck->next>=0){
         double q=st_clock_ticks(clockIn)/24.;
-        double diff=q-deck->quarter;
-        deck->adjust=1+std::clamp(diff*.05,-.015,.015);
+        deck->follow(q+ahead*deck->bpm/60);
     }
+}
+void closeMidi(){
+    H old;
+    {Lock l;old=input;input=nullptr;stop();lastPulse=lostAt=-1;clockLost=false;st_clock_reset(clockIn);}
+    if(old){midiInReset(old);midiInClose(old);}
+    readIndex.store(head.load());
 }
 void openMidi(){
-    if(input){midiInReset(input);midiInClose(input);input=nullptr;}
-    {Lock l;stop();lastPulse=-1;st_clock_reset(clockIn);}
-    int id=int(SendMessageW(midiList,0x147,0,0))-1;
+    closeMidi();
+    midiChoice=int(SendMessageW(midiList,0x147,0,0));int id=midiChoice-1;
     if(id<0)return;
-    if(midiInOpen(&input,id,W(mainWin),0,0x10000)||midiInStart(input)){
-        if(input)midiInClose(input);
-        input=nullptr;SendMessageW(midiList,0x14e,0,0);error(L"MIDI-Eingang konnte nicht geöffnet werden.");
+    H newInput=nullptr;
+    U result=midiInOpen(&newInput,id,W(inCallback),0,0x30000);
+    if(!result){
+        {Lock l;input=newInput;deviceStart=now();}
+        result=midiInStart(newInput);
     }
+    if(result){closeMidi();midiChoice=0;SendMessageW(midiList,0x14e,0,0);error(L"MIDI-Eingang konnte nicht geöffnet werden.");}
 }
 void launch(int i){
-    if(!output){error(L"Bitte Audioausgang wählen.");return;}
+    bool unavailable;{Lock l;unavailable=!output||failed;}if(unavailable){error(L"Bitte Audioausgang neu auswählen.");return;}
     Lock l;
     if(!deck->tracks[i].frames())return;
     if(input&&deck->current<0){
-        if(!st_clock_running(clockIn)||now()-lastPulse>.5){armed=armed==i?-1:i;return;}
+        if(!st_clock_running(clockIn)||!st_clock_position_known(clockIn)||clockLost||now()-lastPulse>.5){armed=armed==i?-1:i;return;}
         double q=st_clock_ticks(clockIn)/24.;
         deck->quarter=q;
         if(deck->mode!=0){
@@ -122,23 +176,32 @@ void launch(int i){
         if(t.loop)deck->pos=std::fmod(q*60/t.bpm*t.hz,double(t.frames()));
     }else deck->play(i);
 }
+#include "workspace.inc"
 void save(){
     wchar_t path[1024]{};
     Dialog d{};d.size=sizeof d;d.owner=mainWin;d.filter=L"STAGE Desktop Set\0*.stagedesk\0\0";d.file=path;d.def=L"stagedesk";d.maxFile=1024;d.flags=0x80a;
     if(!GetSaveFileNameW(&d))return;
+    if(!ext(path,L".stagedesk")){error(L"Nur als .stagedesk sichern. Originaldateien bleiben erhalten.");return;}
     wchar_t temp[1060]{};
     copyText(temp,path,1060);add(temp,L".part",1060);
-    auto data=saveSet(*deck);
+    auto settings=currentSettings();auto data=saveSet(*deck,&settings,tempo());
     if(data.empty()){error(L"Das Set ist größer als 1 GiB.");return;}
     H f=CreateFileW(temp,0x40000000,0,nullptr,1,128,nullptr);
     if(f==H(-1)){error(L"Bitte einen anderen Speicherort wählen.");return;}
     U n=0;bool ok=WriteFile(f,data.data(),U(data.size()),&n,nullptr)&&n==data.size();
     CloseHandle(f);
     if(!ok||!MoveFileExW(temp,path,1)){DeleteFileW(temp);error(L"Set konnte nicht gesichert werden.");return;}
-    MessageBoxW(mainWin,L"Set mit vier Plätzen gespeichert.",L"STAGE Desktop",64);
+    dirty=false;MessageBoxW(mainWin,L"Set mit vier Plätzen gespeichert.",L"STAGE Desktop",64);
+}
+bool allowReplace(){
+    if(!dirty)return true;
+    int a=MessageBoxW(mainWin,L"Geändertes Set vor dem Fortfahren speichern?\nNein verwirft die Änderungen.",L"STAGE Desktop",0x223);
+    if(a==6)save();
+    return a==7||(a==6&&!dirty);
 }
 void demo(){
     if(MessageBoxW(mainWin,L"Vier Testloops mit 100 BPM laden? Das aktuelle Set wird ersetzt.",L"Soundcheck",0x124)!=6)return;
+    if(!allowReplace())return;
     Mixer m;m.master=.65;
     for(int k=0;k<4;k++){
         auto&t=m.tracks[k];copyText(t.name,k==0?L"Puls":k==1?L"Groove":k==2?L"Offbeat":L"Fill");
@@ -163,13 +226,13 @@ void demo(){
             t.audio[2*i]=t.audio[2*i+1]=float(value);
         }
     }
-    Lock l;stop();std::swap(*deck,m);set(meterBtn,L"4/4");set(modeBtn,L"Nächster Takt");
+    applySettings(Settings{});Lock l;stop();std::swap(*deck,m);dirty=false;undoSlot=-1;set(meterBtn,L"4/4");set(modeBtn,L"Nächster Takt");
 }
 
-void load(int i){
+void load(int i,S sourceFile,int sceneIndex){
     wchar_t path[1024]{};
-    Dialog d{};d.size=sizeof d;d.owner=mainWin;d.filter=i<0?L"STAGE Set, iPad-Projekt oder Kronos PCG\\0*.stagedesk;*.zip;*.pcg\\0\\0":L"WAV, Yamaha Audio-Style, Kronos Sample\\0*.wav;*.aus;*.ksf\\0\\0";d.file=path;d.maxFile=1024;d.flags=0x1808;
-    if(!GetOpenFileNameW(&d))return;
+    Dialog d{};d.size=sizeof d;d.owner=mainWin;d.filter=i<0?L"STAGE Set, iPad-Projekt oder Kronos PCG\0*.stagedesk;*.zip;*.pcg\0\0":L"WAV, Yamaha Audio-Style, Kronos Sample\0*.wav;*.aus;*.ksf\0\0";d.file=path;d.maxFile=1024;d.flags=0x1808;
+    if(sourceFile)copyText(path,sourceFile,1024);else if(!GetOpenFileNameW(&d))return;
     H file=CreateFileW(path,0x80000000,1,nullptr,3,128,nullptr);
     if(file==H(-1)){error(L"Datei nicht lesbar.");return;}
     int64_t n=0;GetFileSizeEx(file,&n);
@@ -185,10 +248,12 @@ void load(int i){
             number(report,int(st_pcg_banks(data.data(),data.size(),nullptr,0)));
             MessageBoxW(mainWin,report,L"KRONOS",64);return;
         }
-        Mixer imported;
-        if(!(isDesktop?restoreSet(data,imported):loadProject(data,imported))){error(L"Kein lesbares STAGE-Paket mit WAV-Plätzen. Das Set bleibt erhalten.");return;}
-        if(MessageBoxW(mainWin,isDesktop?L"Aktuelles Set ersetzen?":L"Vier WAV-Plätze und Mixer ersetzen? Weitere iPad-Einstellungen und Setlisten werden nicht geladen.",L"STAGE · Projekt öffnen",0x124)!=6)return;
-        Lock l;stop();std::swap(*deck,imported);
+        Mixer imported;Settings settings;
+        if(!(isDesktop?restoreSet(data,imported,&settings):loadProject(data,imported,sceneIndex))){error(L"Kein lesbares STAGE-Paket mit WAV-Plätzen. Das Set bleibt erhalten.");return;}
+        if(MessageBoxW(mainWin,isDesktop?L"Aktuelles Set ersetzen?":L"Vier WAV-Plätze und Mixer ersetzen? Erweiterte Einstellungen bleiben im Originalpaket.",L"STAGE · Projekt öffnen",0x124)!=6)return;
+        if(!allowReplace())return;
+        if(!isDesktop&&sceneIndex<0)indexScenes(data,path);
+        applySettings(settings);++loadedSets;Lock l;stop();std::swap(*deck,imported);dirty=!isDesktop;undoSlot=-1;
         wchar_t meter[260]{};number(meter,deck->num);add(meter,L"/");number(meter,deck->den);set(meterBtn,meter);
         set(modeBtn,deck->mode==0?L"Sofort":deck->mode==1?L"Nächster Takt":L"Am Loop-Ende");
         return;
@@ -246,9 +311,11 @@ void load(int i){
             }
         }
     }
+    if(deck->tracks[i].frames()&&!allowReplace())return;
     copyText(t.name,baseName(path),65);
     Lock l;
-    if(deck->current==i||deck->next==i||armed==i)stop();
+    deck->detach(i);if(armed==i)armed=-1;dirty=true;selected=i;
+    if(undoSlot==i)undoSlot=-1;
     t.bpm=source>0?source:deck->bpm;std::swap(t,deck->tracks[i]);
 }
 H control(int id,S caption,int x,int y,int w,int h,int kind=0){
@@ -293,18 +360,26 @@ void refresh(){
     Lock l;
     wchar_t s[260]{};number(s,int(deck->bpm));add(s,L" BPM");set(tempoLabel,s);
     percent(masterLabel,deck->master);
-    set(label,!output||broken?L"Audio oder MIDI prüfen":armed>=0?L"BEREIT   ·   Warte auf MIDI-Start":input?(now()-lastPulse<.5?L"USB MIDI   ·   Clock empfangen":L"MIDI   ·   Warte auf Clock"):deck->current>=0?L"LIVE   ·   Interner Takt":L"DESKTOP   /   LIVE MIXER");
+    s[0]=0;number(s,deck->num);add(s,L"/");number(s,deck->den);set(meterBtn,s);
+    if(editMenu)for(int j=0;j<4;j++)CheckMenuItem(editMenu,210+j,selected==j?8:0);
+    set(label,mic?L"● EINGANG · F9 speichert":recording?L"● MIX-AUFNAHME · F9 speichert":captured?L"Aufnahme sichern · F9":stageLock?L"BÜHNENSPERRE   ·   F8":learn>=0?L"MIDI lernen · Taste oder Pedal":!output||broken?L"Audio oder MIDI prüfen":armed>=0?L"BEREIT   ·   Warte auf MIDI-Start":input?(clockLost?L"Position fehlt · Neu starten":now()-lastPulse<.5?L"USB MIDI   ·   Clock empfangen":L"MIDI   ·   Warte auf Clock"):deck->current>=0?L"LIVE   ·   Interner Takt":L"DESKTOP   /   LIVE MIXER");
     for(int i=0;i<4;i++){
         auto &t=deck->tracks[i];s[0]=0;number(s,i+1);
         add(s,deck->current==i?L"   LIVE   ":deck->next==i?L"   NÄCHSTER   ":armed==i?L"   BEREIT   ":L"    ");
         add(s,t.frames()?t.name:L"WAV laden");set(play[i],s);
         percent(gain[i],t.gain);s[0]=0;number(s,int(t.bpm));set(bpmLabel[i],s);
         s[0]=0;if(t.pitch<0)add(s,L"−");else if(t.pitch>0)add(s,L"+");
-        number(s,int(std::abs(t.pitch)+.5));set(pitchBtn[i],s);
+        int tenths=int(std::abs(t.pitch)*10+.5);number(s,tenths/10);
+        if(tenths%10){add(s,L",");number(s,tenths%10);}set(pitchBtn[i],s);
         set(loopBtn[i],t.loop?L"Loop":L"Einmal");
     }
 }
 void command(int id,int event){
+    if(stageLock&&(id==60||id==61)){SendMessageW(id==60?devices:midiList,0x14e,id==60?audioChoice:midiChoice,0);return;}
+    if(stageLock&&id!=200&&id!=203&&id!=70&&id!=202&&id!=83&&!(id>=2000&&id<2015)&&id!=238&&
+       !(id>=100&&id<140&&id%10==0&&deck->tracks[(id-100)/10].frames()))return;
+    if(id==70){{Lock l;stop();}releasePattern();return;}
+    if(id>=200){actions(id);return;}
     if(id==81){save();return;}
     if(id==82){demo();return;}
     if(id==80){load(-1);return;}
@@ -312,7 +387,8 @@ void command(int id,int event){
     if(id>=100&&id<140){
         int i=(id-100)/10,k=id%10;auto& t=deck->tracks[i];
         if(k==1||(!k&&!t.frames())){load(i);return;}
-        if(!k){launch(i);return;}
+        if(!k){selected=i;launch(i);return;}
+        dirty=true;selected=i;
         Lock l;
         if(k==2||k==3)t.bpm=std::clamp(t.bpm+(k==3?1:-1),20.,400.);
         if(k==4||k==5)t.gain=std::clamp(t.gain+(k==5?.05:-.05),0.,2.);
@@ -322,8 +398,9 @@ void command(int id,int event){
         return;
     }
     Lock l;
+    if(id>=71&&id<=76)dirty=true;
     if(id==83){clicking=!clicking;set(clickBtn,clicking?L"Klick an":L"Klick aus");}
-    if(id==70)stop();
+
     if((id==71||id==72)&&!input)deck->bpm=std::clamp(deck->bpm+(id==72?1:-1),20.,400.);
     if(id==73){
         constexpr int meters[]={44,34,24,68,78,98,108,128};
@@ -335,9 +412,14 @@ void command(int id,int event){
 }
 L procedure(H w,U msg,W wp,L lp){
     switch(msg){
-    case 0x3c3:midiData(wp,lp);return 0;
+    case 0x3c0: // MM_WIM_DATA, buffer filled or returned
+        if(mic&&H(wp)==mic&&lp==L(&micBuffer)&&(micBuffer.flags&1)){finishInput();refresh();}
+        return 0;
+    case 0x8102:releasePattern();return 0;
+    case 0x8101:if(input)receiveShort(U(wp));return 0;
     case 0x111:command(wp&65535,int(wp>>16));refresh();return 0;
-    case 0x113:refresh();return 0;
+    case 0x113:if(wp==1)refresh();return 0;
+    case 28:if(!wp)releaseKeys();return 0;
     case 0x138:SetBkMode(H(wp),1);SetTextColor(H(wp),0xf0f0ec);return L(background);
     case 0x2b:{
         auto &d=*reinterpret_cast<Draw*>(lp);int i=int(d.id)/10-10;
@@ -350,29 +432,46 @@ L procedure(H w,U msg,W wp,L lp){
         wchar_t s[260];GetWindowTextW(d.win,s,260);auto r=d.rect;r.l+=5;r.r-=5;
         DrawTextW(d.dc,s,-1,&r,0x8825);SelectObject(d.dc,old);return 1;
     }
+    case 16:if(canClose()&&allowReplace())DestroyWindow(w);return 0;
     case 2:PostQuitMessage(0);return 0;
     }
     return DefWindowProcW(w,msg,wp,lp);
 }
 int run(){
-    InitializeCriticalSection(mutex);QueryPerformanceFrequency(&frequency);
-    deck=new Mixer;clockIn=st_clock_create();metronome=st_click_create();instance=GetModuleHandleW(nullptr);background=CreateSolidBrush(0x211810);
+    InitializeCriticalSection(mutex);InitializeCriticalSection(midiGate);QueryPerformanceFrequency(&frequency);
+    deck=new Mixer;sequence=new Pattern;undoTrack=new Track;clockIn=st_clock_create();metronome=st_click_create();instance=GetModuleHandleW(nullptr);background=CreateSolidBrush(0x211810);
     font=CreateFontW(-19,0,0,0,550,0,0,0,1,0,0,5,0,L"Segoe UI");
     heading=CreateFontW(-35,0,0,0,750,0,0,0,1,0,0,5,0,L"Segoe UI");
     Class c{3,procedure,0,0,instance,nullptr,LoadCursorW(nullptr,S(32512)),background,nullptr,L"StageDesktopWnd"};
     if(!RegisterClassW(&c))return 1;
-    mainWin=CreateWindowExW(0,c.name,L"STAGE Desktop   ·   0.1 Preview",0x00ca0000,int(0x80000000),0,970,675,nullptr,nullptr,instance,nullptr);
+    mainWin=CreateWindowExW(0,c.name,L"STAGE Desktop   ·   0.2 Preview",0x00ca0000,int(0x80000000),0,970,710,nullptr,nullptr,instance,nullptr);
     if(!mainWin)return 2;
-    layout();refresh();ShowWindow(mainWin,5);openOutput();SetTimer(mainWin,1,100,nullptr);
+    layout();menu();refresh();ShowWindow(mainWin,5);openOutput();SetTimer(mainWin,1,100,nullptr);patternWorker=CreateThread(nullptr,0,playPattern,nullptr,0,nullptr);
     Msg m;
     while(GetMessageW(&m,nullptr,0,0)>0){
+        if((m.msg==256||m.msg==257)&&midiOut){
+            const wchar_t layoutKeys[]=L"AWSEDFTGZHUJK";
+            for(int i=0;i<13;i++)if(m.wp==W(layoutKeys[i])){
+                if(m.msg==256&&(m.lp&(1<<30)))break;
+                if(m.msg==256){
+                    U msg=U(0x90+channel)|((60+i+transpose)<<8);
+                    if(!midiOutShortMsg(midiOut,msg|(96<<16)))ownKeys[i]=msg-16;
+                }else if(ownKeys[i]){midiOutShortMsg(midiOut,ownKeys[i]);ownKeys[i]=0;}
+                break;
+            }
+        }
+        if(m.msg==256&&(m.wp==117||m.wp==119||m.wp==120)){
+            if(!(m.lp&(1<<30)))command(m.wp==117?205:m.wp==119?200:202,0);
+            continue;
+        }
         if(m.msg==256&&(m.wp==27||(m.wp>=49&&m.wp<=52))){
-            if(!(m.lp&(1<<30)))command(m.wp==27?70:100+int(m.wp-49)*10,0);
+            if(!(m.lp&(1<<30)))command(m.wp==27?203:100+int(m.wp-49)*10,0);
             continue;
         }
         TranslateMessage(&m);DispatchMessageW(&m);
     }
-    closeOutput();if(input){midiInReset(input);midiInClose(input);}
+    endPattern.store(true);if(patternWorker){WaitForSingleObject(patternWorker,0xffffffff);CloseHandle(patternWorker);}
+    closeOutput();closeMidi();outDevice(-1);delete sequence;delete undoTrack;if(finishInput())delete[] take;
     st_click_destroy(metronome);st_clock_destroy(clockIn);delete deck;return 0;
 }
 }
